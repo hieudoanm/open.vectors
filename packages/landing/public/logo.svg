@@ -3,7 +3,7 @@
   viewBox="0 0 420 420"
   width="420"
   height="420">
-  <rect width="420" height="420" fill="#6FA8F5" rx="48" />
+  <rect width="420" height="420" fill="#FFFFFF" rx="48" />
 
   <path
     d="
@@ -18,7 +18,7 @@
       Z
     "
     fill="none"
-    stroke="#181A20"
+    stroke="#0A0A0A"
     stroke-width="11"
     stroke-linecap="round"
     stroke-linejoin="round"

@@ -1,41 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+      <path d="M32 0H0V32" fill="none" stroke="#0A0A0A" stroke-opacity=".045"/>
     </pattern>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1B1E26"/>
-      <stop offset="1" stop-color="#14161B"/>
-    </linearGradient>
+    <!-- monochrome bg -->
   </defs>
 
-  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="#FAFAFA"/>
   <rect width="1280" height="640" fill="url(#grid)"/>
 
   <!-- Header -->
-  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
     <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">VECTORS</text>
-    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#737373">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <path d="M76 100H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
 
   <!-- Logo -->
   <g transform="translate(75 105) scale(0.95)">
-<path d="M 83 130.2 A 30.5 30.5 0 0 1 137 101.8 L 203.5 228.1 Q 210 240.5 216.5 228.1 L 283 101.8 A 30.5 30.5 0 0 1 337 130.2 L 242.6 309.6 Q 210 371.5 177.4 309.6 Z" fill="none" stroke="#E6E8ED" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(-17 -26)"/>
+<path d="M 83 130.2 A 30.5 30.5 0 0 1 137 101.8 L 203.5 228.1 Q 210 240.5 216.5 228.1 L 283 101.8 A 30.5 30.5 0 0 1 337 130.2 L 242.6 309.6 Q 210 371.5 177.4 309.6 Z" fill="none" stroke="#0A0A0A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(-17 -26)"/>
   </g>
 
   <!-- Main -->
-  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
-    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">PIXELS TO VECTORS</text>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#737373">PIXELS TO VECTORS</text>
     <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">vectors</text>
-    <text x="490" y="350" font-size="23" fill="#B0B5C0">PNG/JPEG → clean SVG paths</text>
-    <text x="490" y="386" font-size="23" fill="#B0B5C0">and rasterize back —</text>
-    <text x="490" y="422" font-size="23" fill="#B0B5C0">entirely offline, in Rust.</text>
+    <text x="490" y="350" font-size="23" fill="#555555">PNG/JPEG → clean SVG paths</text>
+    <text x="490" y="386" font-size="23" fill="#555555">and rasterize back —</text>
+    <text x="490" y="422" font-size="23" fill="#555555">entirely offline, in Rust.</text>
   </g>
 
   <!-- Footer -->
-  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+  <path d="M76 570H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#737373" letter-spacing="1.5">
     <text x="76" y="598">RUST · WASM · CLI + EXTENSIONS</text>
     <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/VECTORS/</text>
   </g>
