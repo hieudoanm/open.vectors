@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'How it works', href: '#how' },
   { label: 'Install', href: '#install' },
+  { label: 'Maps', href: '/maps/' },
   { label: 'Docs', href: '/docs/' },
   { label: 'Downloads', href: '/downloads/' },
 ];
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
     'image vectorization',
     'PNG to SVG',
     'SVG to PNG',
+    'SVG maps',
     'offline image converter',
     'Rust',
     'CLI',

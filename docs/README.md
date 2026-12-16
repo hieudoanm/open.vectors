@@ -28,9 +28,10 @@ roadmap
 
 ## Supplementary documents
 
-| Document                             | Covers                                       |
-| ------------------------------------ | -------------------------------------------- |
-| [`ROADMAP.md`](ROADMAP.md)           | Stage-by-stage status and next accuracy work |
-| [`PACKAGING.md`](PACKAGING.md)       | Release asset naming and packaging rules     |
-| [`DOWNLOADS.md`](DOWNLOADS.md)       | Per-platform install instructions            |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contributor workflow                         |
+| Document                             | Covers                                                     |
+| ------------------------------------ | ---------------------------------------------------------- |
+| [`ROADMAP.md`](ROADMAP.md)           | Stage-by-stage status and next accuracy work               |
+| [`PACKAGING.md`](PACKAGING.md)       | Release asset naming and packaging rules                   |
+| [`DOWNLOADS.md`](DOWNLOADS.md)       | Per-platform install instructions                          |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contributor workflow                                       |
+| [`svg-maps/`](svg-maps/README.md)    | Imported svg.maps atlas specification and operations notes |

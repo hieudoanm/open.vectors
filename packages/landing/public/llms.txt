@@ -24,3 +24,7 @@
 ### overview
 
 - [vectors documentation](https://hieudoanm.github.io/vectors/docs/)
+
+## SVG map atlas
+
+- [SVG map atlas](https://hieudoanm.github.io/vectors/maps/) — searchable country, territory, region, and world map SVGs with direct downloads

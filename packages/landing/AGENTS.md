@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export site for vectors — PNG/JPEG → SVG tracing
-demo plus docs and downloads. Deployed to GitHub Pages under `/vectors/`
-(`basePath: "/vectors"` in production).
+demo, docs, downloads, and the SVG map atlas. Deployed to GitHub Pages under
+`/vectors/` (`basePath: "/vectors"` in production).
 
 ## Commands
 
@@ -18,12 +18,13 @@ pnpm run test     # vitest
 ## Structure
 
 - `src/app/` — routes: `/` (landing + converter), `/docs/[[...slug]]`,
-  `/downloads/`, `sitemap.ts`.
+  `/downloads/`, `/maps/`, `/maps/[code]/`, `sitemap.ts`.
 - `src/components/` — `Converter.tsx`, `Dropzone.tsx`, `FilePreview.tsx`,
   `ResultView.tsx` (client wasm pipeline) + shared `molecules/`.
 - `src/lib/` — `core.ts` (`@vectors/core` wasm bindings), `docs.ts`,
-  `sections.ts`, `log.ts`.
-- `public/` — favicon, logo, og, robots, llms.txt, humans.txt.
+  `sections.ts`, `log.ts`, `paths.ts` (`mapUrl`/`variantUrl` for static SVGs).
+- `public/` — favicon, logo, og, robots, llms.txt, humans.txt, plus
+  `maps/<region>/<group>/<code>.svg` and `variants/<id>/<region>/<code>.svg`.
 
 ## Conventions
 
@@ -33,6 +34,10 @@ pnpm run test     # vitest
   `data-theme`; keep the init script and toggle storage key in sync.
 - Conversion runs fully client-side via `@vectors/core` wasm — keep the
   graceful-degradation path when wasm is unavailable.
+- The map catalog comes from `@vectors/maps`; `packages/maps/src/maps.ts` is
+  generated. Run `python3 scripts/generate-maps.py` from the repository root
+  after adding, removing, or moving SVGs. Use `mapUrl`/`variantUrl` for raw
+  public asset URLs so the `/vectors` production prefix is preserved.
 - Downloads page asset names must match `packages/extensions/browsers`
   (`vectors-v{2,3}.{zip,xpi,crx}`) and the CLI release artifacts.
 

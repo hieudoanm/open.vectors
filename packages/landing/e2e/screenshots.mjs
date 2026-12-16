@@ -46,6 +46,8 @@ const BASE_PATH = '/vectors';
 const PAGES = [
   { path: '/', name: 'home' },
   { path: '/downloads', name: 'downloads' },
+  { path: '/maps', name: 'maps' },
+  { path: '/maps/world', name: 'map-world' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9

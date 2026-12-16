@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="20.7 -2 918.59 964">
+<!-- Generated from amCharts geodata | Mercator projection -->
+<path id="BQ-SA" data-name="Saba" fill="#dadada" stroke="#fff" stroke-width="0.5"
+d="M889.92,0.68L890.25,0.68L890.25,1.35L889.92,1.69L889.92,2.37L890.58,2.37L890.91,2.7L890.91,3.38L890.58,3.72L890.58,4.4L889.92,4.73L889.92,5.41L889.59,5.75L888.28,6.09L887.62,6.42L886.96,6.76L884.66,6.42L883.67,5.75L883.34,5.41L883.34,4.06L884,3.04L884,2.03L884.33,1.69L884.33,1.01L884.99,1.01L885.97,0.68L886.3,0L886.63,0.34L887.29,0.68L889.26,0.68Z"
+/>
+<path id="BQ-SE" data-name="Sint Eustatius" fill="#dadada" stroke="#fff" stroke-width="0.5"
+d="M934.66,32.12L934.01,32.46L933.35,32.8L933.02,32.8L931.05,32.46L930.39,31.78L929.4,30.43L929.4,30.09L929.07,29.08L928.41,28.74L927.76,28.4L927.1,28.4L927.1,27.72L927.1,27.05L926.77,27.05L926.77,26.37L927.1,26.37L926.77,25.7L926.77,25.02L927.43,24.68L927.43,24.01L927.1,23.33L927.43,22.65L927.43,21.64L928.41,21.64L928.74,22.31L929.07,23.33L929.4,23.67L930.39,23.33L931.05,23.67L931.05,25.02L931.05,25.7L932.03,26.37L933.02,26.03L933.68,26.71L935.32,27.72L935.65,27.72L935.98,28.4L936.64,28.4L937.3,29.41L936.64,29.75L936.31,30.77L936.31,31.11L935.65,31.78L935.32,32.12Z"
+/>
+<path id="BQ-BO" data-name="Bonaire" fill="#dadada" stroke="#fff" stroke-width="0.5"
+d="M28.63,956.96L28.95,957.64L28.95,958.31L28.63,958.99L27.64,959.66L26.65,960L25.34,958.99L23.69,958.99L22.7,959.32L22.7,958.31L24.02,956.62L24.35,956.29L25.01,956.29L25.34,955.95L25.99,955.95L27.64,955.95Z"
+/>
+<a id="amcharts-credit" href="https://www.amcharts.com/svg-maps/" xlink:href="https://www.amcharts.com/svg-maps/" target="_blank">
+<text x="934.66" y="954.94" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.57" fill="#a3a3a3">Map by amcharts.com</text>
+</a>
+</svg>

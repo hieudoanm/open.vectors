@@ -26,6 +26,9 @@ export default defineConfig([
       'node_modules/**',
       'coverage/**',
       '.build/**',
+      'safari/Resources/pkg/**',
+      'safari/build/**',
+      'download/**',
     ],
   },
 ]);

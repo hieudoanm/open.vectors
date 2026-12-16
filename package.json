@@ -2,7 +2,7 @@
   "name": "@vectors/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Vectors - Workspace",
+  "description": "Vectors — raster-to-SVG tracer, tooling, and SVG map atlas workspace",
   "keywords": [
     "vectors",
     "svg"
