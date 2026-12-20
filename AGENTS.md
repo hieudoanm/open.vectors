@@ -2,7 +2,7 @@
 
 Image-to-SVG tracer: Rust library (`vectors-core`, wasm target) + CLI
 (`vectors-cli`) + editor/browser extensions + a Next.js landing page that
-includes the SVG map atlas.
+includes the browser SVG editor and SVG map atlas.
 
 ## Structure
 

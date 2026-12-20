@@ -15,6 +15,7 @@ import {
   PiDesktopTower,
   PiShieldCheck,
   PiBezierCurve,
+  PiShapes,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
@@ -136,6 +137,11 @@ const FEATURES: Feature[] = [
     icon: PiRepeat,
   },
   {
+    title: 'Browser SVG editor',
+    body: 'Open traced output in the local editor: drag shapes, reorder layers, tune geometry and paint, edit the markup, and export clean SVG.',
+    icon: PiShapes,
+  },
+  {
     title: 'CLI, API, MCP & library',
     body: 'One pipeline, many surfaces: vectors trace, vectors serve, vectors mcp serve, or the Rust crate compiled to WebAssembly.',
     icon: PiDesktopTower,
@@ -222,7 +228,8 @@ const Home: FC = () => (
             </h2>
             <p className="text-base-content/70 mt-3 text-lg">
               The same Rust tracer, compiled to WebAssembly and running entirely
-              in your browser. Drop a PNG and get editable SVG paths back.
+              in your browser. Drop a PNG, get editable SVG paths back, and open
+              the result in the local SVG editor.
             </p>
           </div>
           <Converter />

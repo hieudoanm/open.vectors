@@ -48,6 +48,7 @@ const PAGES = [
   { path: '/downloads', name: 'downloads' },
   { path: '/maps', name: 'maps' },
   { path: '/maps/world', name: 'map-world' },
+  { path: '/editor', name: 'editor' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9

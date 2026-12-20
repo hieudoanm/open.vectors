@@ -14,6 +14,7 @@ const sitemap = (): MetadataRoute.Sitemap => {
   }));
   return [
     { url: `${SITE_URL}`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}editor/`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}docs/`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}maps/`, changeFrequency: 'weekly', priority: 0.8 },
     ...MAPS.map((m) => ({

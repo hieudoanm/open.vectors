@@ -15,6 +15,7 @@ const LOGO =
   process.env.NODE_ENV === 'production' ? '/vectors/logo.svg' : '/logo.svg';
 const NAV_LINKS = [
   { label: 'Try it', href: '#try' },
+  { label: 'Editor', href: '/editor/' },
   { label: 'Features', href: '#features' },
   { label: 'How it works', href: '#how' },
   { label: 'Install', href: '#install' },
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s — Vectors',
   },
   description:
-    'Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and this in-browser converter.',
+    'Turn PNG and JPEG images into clean SVG paths, edit SVG locally, and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and browser tools.',
   manifest: `${BASE}/manifest.json`,
   icons: {
     icon: [
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
     'image vectorization',
     'PNG to SVG',
     'SVG to PNG',
+    'SVG editor',
     'SVG maps',
     'offline image converter',
     'Rust',
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Vectors — raster to SVG, offline',
     description:
-      'A deterministic raster-to-vector tracer in Rust. Try the converter right here — no upload, no account.',
+      'A deterministic raster-to-vector tracer in Rust with a local SVG editor. Try both right here — no upload, no account.',
     images: ['/og.png'],
   },
 };
@@ -70,14 +72,14 @@ const JSON_LD = {
       name: 'Vectors',
       url: 'https://hieudoanm.github.io/vectors/',
       description:
-        'Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and this in-browser converter.',
+        'Turn PNG and JPEG images into clean SVG paths, edit SVG locally, and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and browser tools.',
     },
     {
       '@type': 'SoftwareApplication',
       name: 'Vectors',
       applicationCategory: 'MultimediaApplication',
       description:
-        'Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and this in-browser converter.',
+        'Turn PNG and JPEG images into clean SVG paths, edit SVG locally, and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and browser tools.',
       url: 'https://hieudoanm.github.io/vectors/',
       codeRepository: 'https://github.com/hieudoanm/vectors',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

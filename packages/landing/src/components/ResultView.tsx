@@ -8,6 +8,7 @@ export interface ResultViewProps {
   svgSize: number;
   svg: string;
   onCopy: () => void;
+  onEdit: () => void;
   onReset: () => void;
 }
 
@@ -25,6 +26,7 @@ export const ResultView: FC<ResultViewProps> = ({
   svgSize,
   svg,
   onCopy,
+  onEdit,
   onReset,
 }) => (
   <section className="mt-6 space-y-5">
@@ -67,13 +69,20 @@ export const ResultView: FC<ResultViewProps> = ({
       </figure>
     </div>
     <div className="border-base-300 rounded-2xl border bg-white p-4">
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-sm font-medium">SVG code</h2>
-        <button
-          onClick={onCopy}
-          className="bg-base-200 hover:bg-base-300 rounded-lg px-3 py-1.5 text-sm font-medium">
-          Copy
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={onCopy}
+            className="bg-base-200 hover:bg-base-300 rounded-lg px-3 py-1.5 text-sm font-medium">
+            Copy
+          </button>
+          <button
+            onClick={onEdit}
+            className="bg-primary text-primary-content hover:bg-primary/90 rounded-lg px-3 py-1.5 text-sm font-medium">
+            Open in editor
+          </button>
+        </div>
       </div>
       <textarea
         readOnly

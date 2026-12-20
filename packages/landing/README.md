@@ -1,14 +1,16 @@
 # Landing
 
 Next.js 16 (App Router) static-export site + Tailwind CSS v4 — landing page,
-in-browser converter, docs, downloads, and SVG map atlas, deployed to GitHub
-Pages at `https://hieudoanm.github.io/vectors/` (`basePath: "/vectors"` in
-production).
+in-browser converter, local SVG editor, docs, downloads, and SVG map atlas,
+deployed to GitHub Pages at `https://hieudoanm.github.io/vectors/`
+(`basePath: "/vectors"` in production).
 
 ## Layout
 
 - `src/app/page.tsx` — landing page (hero, try-it converter, features, pipeline,
   install terminals, CTA, footer)
+- `src/app/editor/page.tsx` — browser SVG editor with visual canvas, layers,
+  properties, code editing, undo/redo, import, and export
 - `src/app/maps/page.tsx` — searchable/filterable SVG map atlas
 - `src/app/maps/[code]/page.tsx` — prerendered preview/download page for each
   map

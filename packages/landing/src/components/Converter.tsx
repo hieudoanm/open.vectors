@@ -2,12 +2,15 @@
 
 import { useRef, useState } from 'react';
 import type { FC } from 'react';
+import { useRouter } from 'next/navigation';
 import { convertPngToSvgContent } from '@/lib/core';
+import { SVG_EDITOR_IMPORT_KEY } from '@/lib/svgEditor';
 import { Dropzone } from '@/components/Dropzone';
 import { FilePreview } from '@/components/FilePreview';
 import { ResultView } from '@/components/ResultView';
 
 export const Converter: FC = () => {
+  const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [dataUrl, setDataUrl] = useState('');
   const [dims, setDims] = useState({ w: 0, h: 0 });
@@ -86,6 +89,15 @@ export const Converter: FC = () => {
     }
   };
 
+  const openInEditor = () => {
+    try {
+      sessionStorage.setItem(SVG_EDITOR_IMPORT_KEY, svg);
+    } catch {
+      /* storage unavailable — the editor still opens with its sample document */
+    }
+    router.push('/editor/');
+  };
+
   return (
     <div className="mx-auto w-full max-w-3xl">
       {error && (
@@ -137,6 +149,7 @@ export const Converter: FC = () => {
           svgSize={new Blob([svg]).size}
           svg={svg}
           onCopy={copy}
+          onEdit={openInEditor}
           onReset={reset}
         />
       )}

@@ -14,7 +14,7 @@ Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
 vectors is a classical raster-to-vector tracer written from scratch in Rust. It quantizes an image into a palette, segments pixels into regions, walks their boundaries, simplifies the result, fits Bézier curves, and emits SVG. No machine-learning models, no network calls, no service dependency — and the same input always produces byte-identical output.
 
-The tracer ships as a CLI, an HTTP API, an MCP server, a Rust library (compiled to WebAssembly for the web app), and a Next.js landing page with an in-browser converter. The repository also includes the merged svg.maps collection: a static atlas of country, territory, region, and world map SVGs.
+The tracer ships as a CLI, an HTTP API, an MCP server, a Rust library (compiled to WebAssembly for the web app), and a Next.js landing page with an in-browser converter and local SVG editor. The repository also includes the merged svg.maps collection: a static atlas of country, territory, region, and world map SVGs.
 
 ## Table of Contents
 
@@ -83,6 +83,7 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 - **MCP server** — `vectors mcp serve` speaks newline-delimited JSON-RPC on stdio and advertises a `vectors_trace` tool for agent clients.
 - **Library** — `trace`, `to_svg`, `Raster`, `TraceConfig`, and `SvgOptions`; `VectorImage` is SVG-independent so another serializer is additive.
 - **Web app** — a Next.js landing page with an in-browser converter that runs the same tracer compiled to WebAssembly; conversion happens entirely client-side.
+- **SVG editor** — a local browser editor at `/editor/` for opening or tracing SVG, dragging shapes, managing layers, editing geometry/paint/markup, and exporting clean SVG.
 - **SVG map atlas** — a searchable static gallery of clean country and world map SVGs under `/maps/`, with one prerendered download page per map.
 
 ### SVG → PNG
@@ -292,17 +293,17 @@ cargo run --release --features eval -- sweep tests/golden/images colors 2 4 8 16
 
 ## Crates and Packages
 
-| Path                                    | What it is                                                                                                                                                   |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `crates/vectors-core`                   | Core Rust library: pipeline, SVG serializer, SVG → PNG renderer. Builds for `wasm32-unknown-unknown`.                                                        |
-| `crates/vectors-cli`                    | The `vectors` binary and its surfaces: clap parsing, flag mapping, file I/O, HTTP server, MCP server, debug artefacts, and the measurement harness.          |
-| `packages/landing`                      | Next.js landing page + in-browser converter (tracer via `@vectors/core` wasm), docs, downloads, and SVG map gallery; static export deployed to GitHub Pages. |
-| `packages/maps`                         | `@vectors/maps` catalog contract for the merged svg.maps collection: generated map metadata plus lookup/search helpers.                                      |
-| `packages/extensions/browsers`          | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                                |
-| `packages/extensions/editors/vscode`    | VS Code extension: **Vectors: Convert Image to SVG** command traces a PNG/JPEG to SVG with the same wasm build.                                              |
-| `packages/extensions/editors/zed`       | Zed extension (Rust → `wasm32-wasip2`): `/vectors <image>` slash command drives the `vectors` CLI.                                                           |
-| `packages/extensions/editors/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                            |
-| `docs/`                                 | Architecture, roadmap, packaging, and design notes.                                                                                                          |
+| Path                                    | What it is                                                                                                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `crates/vectors-core`                   | Core Rust library: pipeline, SVG serializer, SVG → PNG renderer. Builds for `wasm32-unknown-unknown`.                                                                          |
+| `crates/vectors-cli`                    | The `vectors` binary and its surfaces: clap parsing, flag mapping, file I/O, HTTP server, MCP server, debug artefacts, and the measurement harness.                            |
+| `packages/landing`                      | Next.js landing page + in-browser converter (tracer via `@vectors/core` wasm), local SVG editor, docs, downloads, and SVG map gallery; static export deployed to GitHub Pages. |
+| `packages/maps`                         | `@vectors/maps` catalog contract for the merged svg.maps collection: generated map metadata plus lookup/search helpers.                                                        |
+| `packages/extensions/browsers`          | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                                                  |
+| `packages/extensions/editors/vscode`    | VS Code extension: **Vectors: Convert Image to SVG** command traces a PNG/JPEG to SVG with the same wasm build.                                                                |
+| `packages/extensions/editors/zed`       | Zed extension (Rust → `wasm32-wasip2`): `/vectors <image>` slash command drives the `vectors` CLI.                                                                             |
+| `packages/extensions/editors/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                                              |
+| `docs/`                                 | Architecture, roadmap, packaging, and design notes.                                                                                                                            |
 
 The Rust crates share a Cargo workspace rooted at the repository root; run `cargo` commands
 from the root to build or test the whole workspace. Each crate and package has
@@ -319,7 +320,7 @@ its own README and `AGENTS.md` with build and contribution notes.
 
 ## Why This Project?
 
-- **Focused scope** — a tracer, not a design suite or an online converter. The algorithms are the point.
+- **Focused scope** — a tracer with lightweight local editing, not a full design suite or a hosted converter. The algorithms are the point.
 - **Classical first** — every stage is explainable and measurable; ML is a later replacement for one stage, not the starting point.
 - **Deterministic and local** — no accounts, no uploads, no vendor lock-in, no hash-order surprises.
 - **One implementation, many surfaces** — the CLI, API, MCP server, and desktop app share the same library.

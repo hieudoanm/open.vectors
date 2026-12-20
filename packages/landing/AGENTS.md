@@ -17,10 +17,11 @@ pnpm run test     # vitest
 
 ## Structure
 
-- `src/app/` — routes: `/` (landing + converter), `/docs/[[...slug]]`,
-  `/downloads/`, `/maps/`, `/maps/[code]/`, `sitemap.ts`.
+- `src/app/` — routes: `/` (landing + converter), `/editor/`,
+  `/docs/[[...slug]]`, `/downloads/`, `/maps/`, `/maps/[code]/`, `sitemap.ts`.
 - `src/components/` — `Converter.tsx`, `Dropzone.tsx`, `FilePreview.tsx`,
-  `ResultView.tsx` (client wasm pipeline) + shared `molecules/`.
+  `ResultView.tsx` (client wasm pipeline), `editors/svg/` (browser SVG editor) +
+  shared `molecules/`.
 - `src/lib/` — `core.ts` (`@vectors/core` wasm bindings), `docs.ts`,
   `sections.ts`, `log.ts`, `paths.ts` (`mapUrl`/`variantUrl` for static SVGs).
 - `public/` — favicon, logo, og, robots, llms.txt, humans.txt, plus
