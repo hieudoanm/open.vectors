@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
-Next.js 16 (App Router) static-export site for vectors — PNG/JPEG → SVG tracing
-demo, docs, downloads, and the SVG map atlas. Deployed to GitHub Pages under
-`/vectors/` (`basePath: "/vectors"` in production).
+Next.js 16 (App Router) static-export site for open.vectors — PNG/JPEG → SVG
+tracing demo, docs, downloads, and the SVG map atlas. Deployed to GitHub Pages
+under `/open.vectors/` (`basePath: "/open.vectors"` in production).
 
 ## Commands
 
@@ -30,7 +30,7 @@ pnpm run test     # vitest
 ## Conventions
 
 - Keep `output: "export"` — no server features or API routes.
-- `basePath` is `/vectors` in production; raw asset URLs must include it.
+- `basePath` is `/open.vectors` in production; raw asset URLs must include it.
 - Themes `vectors-light`/`vectors-dark` (dark default) on `<html>` via
   `data-theme`; keep the init script and toggle storage key in sync.
 - Conversion runs fully client-side via `@vectors/core` wasm — keep the
@@ -38,7 +38,7 @@ pnpm run test     # vitest
 - The map catalog comes from `@vectors/maps`; `packages/libs/maps/src/maps.ts`
   is generated. Run `python3 scripts/generate-maps.py` from the repository root
   after adding, removing, or moving SVGs. Use `mapUrl`/`variantUrl` for raw
-  public asset URLs so the `/vectors` production prefix is preserved.
+  public asset URLs so the `/open.vectors` production prefix is preserved.
 - Downloads page asset names must match `packages/extensions/browsers`
   (`vectors-v{2,3}.{zip,xpi,crx}`) and the CLI release artifacts.
 

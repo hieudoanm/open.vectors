@@ -14,7 +14,7 @@ use std::sync::Mutex;
 use zed::process::Command;
 use zed_extension_api::{self as zed, DownloadedFileType};
 
-const RELEASE_BASE: &str = "https://github.com/hieudoanm/vectors/releases/download/latest";
+const RELEASE_BASE: &str = "https://github.com/hieudoanm/open.vectors/releases/download/latest";
 const BINARY_NAME: &str = "vectors-cli";
 
 struct VectorsExtension {

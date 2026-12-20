@@ -3,7 +3,7 @@
 There is no backend API. The "API" surface is the static site itself plus the
 `@vectors/maps` package contract.
 
-## Routes (production basePath `/vectors`)
+## Routes (production basePath `/open.vectors`)
 
 | Route                                | Description                                |
 | ------------------------------------ | ------------------------------------------ |

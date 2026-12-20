@@ -2,8 +2,8 @@
 
 Next.js 16 (App Router) static-export site + Tailwind CSS v4 — landing page,
 in-browser converter, local SVG editor, docs, downloads, and SVG map atlas,
-deployed to GitHub Pages at `https://hieudoanm.github.io/vectors/`
-(`basePath: "/vectors"` in production).
+deployed to GitHub Pages at `https://hieudoanm.github.io/open.vectors/`
+(`basePath: "/open.vectors"` in production).
 
 ## Layout
 
@@ -19,7 +19,7 @@ deployed to GitHub Pages at `https://hieudoanm.github.io/vectors/`
 - `src/lib/core.ts` — `@vectors/core` WebAssembly bindings; conversion runs
   fully client-side
 - `src/app/globals.css` — Tailwind v4 entry plus the `.checker` preview backdrop
-- `public/` — static assets served under `/vectors/`, including `maps/` and
+- `public/` — static assets served under `/open.vectors/`, including `maps/` and
   `variants/` for the atlas
 
 ## Commands
@@ -36,7 +36,7 @@ pnpm run lint    # eslint
 
 - **Keep `output: "export"`** — the site must build to static HTML; no server
   features, no API routes.
-- **`basePath` is `/vectors` in production** (see `next.config.ts`);
+- **`basePath` is `/open.vectors` in production** (see `next.config.ts`);
   `next/link`, `next/image` and metadata get it automatically, but raw
   `<a href>` and `next/image` with `unoptimized` do not — prefix manually where
   needed (see `LOGO` in `src/app/page.tsx`).

@@ -1,7 +1,7 @@
 # 07 — UI/UX Design
 
 - **Landing site** (`packages/landing`) — Next.js static export under
-  `basePath: /vectors`, deployed to GitHub Pages. Shared molecules
+  `basePath: /open.vectors`, deployed to GitHub Pages. Shared molecules
   (Navbar/Hero/Features/CTA/Footer) follow the cross-repo contract;
   DaisyUI themes, Inter via `next/font`.
 - **In-browser converter** (`packages/app`) — paste/drop an image, get

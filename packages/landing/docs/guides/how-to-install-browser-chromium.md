@@ -6,15 +6,16 @@ Chromium browsers — and in Firefox 109+.
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://github.com/hieudoanm/vectors/master/scripts/install.sh | bash -- --chrome
+curl -fsSL https://github.com/hieudoanm/open.vectors/master/scripts/install.sh | bash -- --chrome
 ```
 
 The script downloads `extension-browser-vectors-v3.zip`, extracts it to
-`~/.local/share/vectors/chrome-extension`, and prints the load steps.
+`~/.local/share/open.vectors/chrome-extension`, and prints the load steps.
 
 ## Option 2: manual download
 
-1. Open the [downloads page](https://hieudoanm.github.io/vectors/downloads/) and
+1. Open the
+   [downloads page](https://hieudoanm.github.io/open.vectors/downloads/) and
    download **Chrome** under **Browser Extensions** — either:
    - `extension-browser-vectors-v3.crx` — packed extension, or
    - `extension-browser-vectors-v3.zip` — unpacked source.

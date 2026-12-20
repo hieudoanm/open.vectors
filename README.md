@@ -1,12 +1,12 @@
-# vectors
+# open.vectors
 
-[![CI](https://github.com/hieudoanm/vectors/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/vectors/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.vectors/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.vectors/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
-![vectors — turn PNG and JPEG images into clean SVG paths](assets/branding/images/og.png)
+![open.vectors — turn PNG and JPEG images into clean SVG paths](assets/branding/images/og.png)
 
-**Live demo:** <https://hieudoanm.github.io/vectors/>
+**Live demo:** <https://hieudoanm.github.io/open.vectors/>
 
 ![vectors demo](assets/demo/gif/demo.gif)
 
@@ -103,7 +103,7 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 The merged svg.maps collection ships **226 cataloged maps** as static SVG assets:
 214 standard outlines plus 195 hexagon-cartogram variants (some territories are
 variant-only). The gallery lives at
-[https://hieudoanm.github.io/vectors/maps/](https://hieudoanm.github.io/vectors/maps/)
+[https://hieudoanm.github.io/open.vectors/maps/](https://hieudoanm.github.io/open.vectors/maps/)
 and provides search, region filters, full-size previews, direct SVG downloads,
 and prev/next navigation.
 
@@ -135,14 +135,14 @@ visible wherever the atlas is presented.
 ### Build the CLI
 
 ```sh
-git clone https://github.com/hieudoanm/vectors.git
+git clone https://github.com/hieudoanm/open.vectors.git
 cd vectors
 cargo build --release -p vectors-cli
 ./target/release/vectors --help
 ```
 
 The release binary lands at `target/release/vectors` (the workspace target). A prebuilt `vectors`
-binary is also attached to the rolling [`latest`](https://github.com/hieudoanm/vectors/releases/tag/latest)
+binary is also attached to the rolling [`latest`](https://github.com/hieudoanm/open.vectors/releases/tag/latest)
 release — install it with `scripts/install.sh` (or `scripts/install-local.sh` to build from source):
 
 ```sh
@@ -160,18 +160,18 @@ The same tracer ships as editor and browser extensions:
 
 - [Browser extension](packages/extensions/browsers/README.md) — right-click a
   PNG/JPEG → **Convert to SVG**; Firefox (MV2
-  [`.xpi`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-browser-vectors-v2.xpi))
+  [`.xpi`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v2.xpi))
   and Chrome/Edge (MV3
-  [`.zip`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-browser-vectors-v3.zip)).
+  [`.zip`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v3.zip)).
 - [VS Code extension](packages/extensions/editors/vscode/README.md) — right-click an
   image in the Explorer → **Convert Image to SVG**
-  ([`.vsix`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-vscode-vectors.vsix)).
+  ([`.vsix`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-vscode-vectors.vsix)).
 - [Zed extension](packages/extensions/editors/zed/README.md) — `/vectors <image>`
   slash command in the assistant panel
-  ([`.tar.gz`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-zed-vectors.tar.gz)).
+  ([`.tar.gz`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-zed-vectors.tar.gz)).
 - [JetBrains plugin](packages/extensions/editors/jetbrains/README.md) — right-click an
   image in the Project view → **Vectors → Convert Image to SVG**
-  ([`.zip`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-jetbrains-vectors.zip)).
+  ([`.zip`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-jetbrains-vectors.zip)).
 
 Packages are attached to the `latest` release as `extension-browser-*`,
 `extension-vscode-*`, `extension-zed-*` and `extension-jetbrains-*` assets —

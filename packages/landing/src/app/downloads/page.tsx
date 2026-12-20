@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/vectors';
+const GITHUB = 'https://github.com/hieudoanm/open.vectors';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 const INSTALL_SH = `curl -fsSL ${GITHUB}/raw/master/scripts/install.sh`;

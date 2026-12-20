@@ -15,7 +15,7 @@ server, library, and web app.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/vectors.git
+git clone https://github.com/hieudoanm/open.vectors.git
 cd vectors
 
 # CLI

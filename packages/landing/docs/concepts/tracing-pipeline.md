@@ -20,7 +20,7 @@ Raster ──► LabelMap ──► Regions ──► Loops ──► Contours �
 | `vector::svg`                          | How is this written as SVG?                     |
 
 The pipeline is one-way by design — see
-[`docs/ARCHITECTURE.md`](https://github.com/hieudoanm/vectors/blob/master/docs/ARCHITECTURE.md)
+[`docs/ARCHITECTURE.md`](https://github.com/hieudoanm/open.vectors/blob/master/docs/ARCHITECTURE.md)
 in the repository for the stage-by-stage walkthrough.
 
 ## Determinism

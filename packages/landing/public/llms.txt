@@ -2,29 +2,29 @@
 
 > Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and this in-browser converter.
 
-- Repository: https://github.com/hieudoanm/vectors
-- Site: https://hieudoanm.github.io/vectors/
+- Repository: https://github.com/hieudoanm/open.vectors
+- Site: https://hieudoanm.github.io/open.vectors/
 
 ## Documentation
 
 ### api-reference
 
-- [HTTP API](https://hieudoanm.github.io/vectors/docs/api-reference/api/)
+- [HTTP API](https://hieudoanm.github.io/open.vectors/docs/api-reference/api/)
 ### concepts
 
-- [Tracing pipeline](https://hieudoanm.github.io/vectors/docs/concepts/tracing-pipeline/)
+- [Tracing pipeline](https://hieudoanm.github.io/open.vectors/docs/concepts/tracing-pipeline/)
 ### getting-started
 
-- [Installation](https://hieudoanm.github.io/vectors/docs/getting-started/installation/)
-- [Quickstart](https://hieudoanm.github.io/vectors/docs/getting-started/quickstart/)
+- [Installation](https://hieudoanm.github.io/open.vectors/docs/getting-started/installation/)
+- [Quickstart](https://hieudoanm.github.io/open.vectors/docs/getting-started/quickstart/)
 ### guides
 
-- [CLI examples](https://hieudoanm.github.io/vectors/docs/guides/cli/)
-- [HTTP API and MCP server](https://hieudoanm.github.io/vectors/docs/guides/http-api-and-mcp/)
+- [CLI examples](https://hieudoanm.github.io/open.vectors/docs/guides/cli/)
+- [HTTP API and MCP server](https://hieudoanm.github.io/open.vectors/docs/guides/http-api-and-mcp/)
 ### overview
 
-- [vectors documentation](https://hieudoanm.github.io/vectors/docs/)
+- [vectors documentation](https://hieudoanm.github.io/open.vectors/docs/)
 
 ## SVG map atlas
 
-- [SVG map atlas](https://hieudoanm.github.io/vectors/maps/) — searchable country, territory, region, and world map SVGs with direct downloads
+- [SVG map atlas](https://hieudoanm.github.io/open.vectors/maps/) — searchable country, territory, region, and world map SVGs with direct downloads

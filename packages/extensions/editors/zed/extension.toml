@@ -4,7 +4,7 @@ description = "Convert PNG/JPEG images to SVG with the vectors tracer"
 version = "0.0.1"
 schema_version = 1
 authors = ["Hieu Doan <hieu.doan.professional@gmail.com>"]
-repository = "https://github.com/hieudoanm/vectors"
+repository = "https://github.com/hieudoanm/open.vectors"
 license = "MIT"
 
 [slash_commands.vectors]

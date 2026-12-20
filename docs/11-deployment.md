@@ -9,6 +9,6 @@
   `DOWNLOADS.md` and `scripts/install.sh`.
 - **Container** — multi-stage `Dockerfile` for self-hosted `serve`.
 - **Web** — `packages/landing` static export → GitHub Pages under
-  `basePath: /vectors`.
+  `basePath: /open.vectors`.
 - **Install** — `scripts/install.sh` resolves `latest` (or a tag) and
   verifies checksums where provided.

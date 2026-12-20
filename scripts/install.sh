@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/vectors/releases/download/latest"
+BASE_URL="https://github.com/hieudoanm/open.vectors/releases/download/latest"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
@@ -138,7 +138,7 @@ EOF
 # --- Chrome/Edge (MV3 .zip, unpacked) --------------------------------------
 install_chrome() {
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/vectors/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/open.vectors/chrome-extension"
   mkdir -p "$dir"
   local tmp
   tmp="$(mktemp -d)"

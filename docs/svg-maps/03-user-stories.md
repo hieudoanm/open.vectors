@@ -14,7 +14,7 @@
 - **US-5** As a visitor, I want prev/next navigation on a map page so that I
   can browse neighbouring entries without returning to the gallery.
 - **US-6** As a visitor, I want the site to work on GitHub Pages under
-  `/vectors/` so that all assets resolve without a server.
+  `/open.vectors/` so that all assets resolve without a server.
 
 ## Maintainer (repo owner)
 

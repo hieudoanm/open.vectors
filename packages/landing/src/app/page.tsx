@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/vectors';
+const GITHUB = 'https://github.com/hieudoanm/open.vectors';
 const RELEASES = `${GITHUB}/releases`;
 const RELEASE_DL = `${RELEASES}/download/latest`;
 const INSTALL_SH =
-  'https://raw.githubusercontent.com/hieudoanm/vectors/master/scripts/install.sh';
+  'https://raw.githubusercontent.com/hieudoanm/open.vectors/master/scripts/install.sh';
 
 const EXTENSIONS = [
   {
@@ -359,7 +359,7 @@ const Home: FC = () => (
                   { t: '$ ', c: 'prompt' },
                   { t: 'git', c: 'cmd' },
                   {
-                    t: ' clone https://github.com/hieudoanm/vectors',
+                    t: ' clone https://github.com/hieudoanm/open.vectors',
                     c: 'url',
                   },
                 ],

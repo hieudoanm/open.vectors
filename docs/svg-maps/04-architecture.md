@@ -28,7 +28,7 @@ Next.js build: generateStaticParams() → /maps/<code>/ per entry
         ▼
 out/  (static HTML + _next assets + /maps/**.svg)
         ▼
-actions/upload-pages-artifact → GitHub Pages (/vectors)
+actions/upload-pages-artifact → GitHub Pages (/open.vectors)
 ```
 
 ## Key decisions
@@ -61,4 +61,4 @@ actions/upload-pages-artifact → GitHub Pages (/vectors)
   `basePath`; all URLs go through `src/lib/paths.ts` (`BASE`, `mapUrl`,
   `variantUrl`).
 - **Deploy** — `out/` → `actions/upload-pages-artifact` → GitHub Pages at
-  `/vectors` on every master push.
+  `/open.vectors` on every master push.

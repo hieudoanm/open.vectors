@@ -7,7 +7,7 @@ can also use the v3 build — see the
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://github.com/hieudoanm/vectors/master/scripts/install.sh | bash -- --firefox
+curl -fsSL https://github.com/hieudoanm/open.vectors/master/scripts/install.sh | bash -- --firefox
 ```
 
 The script downloads `extension-browser-vectors-v2.xpi` into the current
@@ -15,7 +15,8 @@ directory (or the `DEST` argument) and prints the load steps.
 
 ## Option 2: manual download
 
-1. Open the [downloads page](https://hieudoanm.github.io/vectors/downloads/) and
+1. Open the
+   [downloads page](https://hieudoanm.github.io/open.vectors/downloads/) and
    download **Firefox** under **Browser Extensions** — either:
    - `extension-browser-vectors-v2.xpi` — ready-to-load package, or
    - `extension-browser-vectors-v2.zip` — unpacked source.

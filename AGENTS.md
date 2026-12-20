@@ -1,4 +1,4 @@
-# AGENTS.md — vectors
+# AGENTS.md — open.vectors
 
 Image-to-SVG tracer: Rust library (`vectors-core`, wasm target) + CLI
 (`vectors-cli`) + editor/browser extensions + a Next.js landing page that

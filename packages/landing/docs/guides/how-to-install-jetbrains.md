@@ -3,16 +3,17 @@
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://github.com/hieudoanm/vectors/master/scripts/install.sh | bash -- --jetbrains
+curl -fsSL https://github.com/hieudoanm/open.vectors/master/scripts/install.sh | bash -- --jetbrains
 ```
 
 The script downloads `extension-jetbrains-vectors.zip` from the
-[latest release](https://github.com/hieudoanm/vectors/releases/latest) into
+[latest release](https://github.com/hieudoanm/open.vectors/releases/latest) into
 `~/Downloads`.
 
 ## Option 2: manual download
 
-1. Open the [downloads page](https://hieudoanm.github.io/vectors/downloads/) and
+1. Open the
+   [downloads page](https://hieudoanm.github.io/open.vectors/downloads/) and
    download **JetBrains** under **Editor Extensions** —
    `extension-jetbrains-vectors.zip`.
 

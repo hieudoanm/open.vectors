@@ -17,7 +17,7 @@
 | ID    | Requirement                                                          |
 | ----- | -------------------------------------------------------------------- |
 | NFR-1 | Fully static output (`output: "export"`) — no server runtime.        |
-| NFR-2 | Works under GitHub Pages project-site `basePath` `/vectors`.         |
+| NFR-2 | Works under GitHub Pages project-site `basePath` `/open.vectors`.    |
 | NFR-3 | Deterministic builds: `pnpm install --frozen-lockfile`, pinned deps. |
 | NFR-4 | Typecheck, lint, and tests must pass in CI on every push/PR.         |
 | NFR-5 | SVGs are resolution-independent; pages must not rasterise them.      |

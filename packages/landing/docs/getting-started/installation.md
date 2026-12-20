@@ -8,7 +8,7 @@
 ## Build the CLI
 
 ```sh
-git clone https://github.com/hieudoanm/vectors.git
+git clone https://github.com/hieudoanm/open.vectors.git
 cd vectors
 cargo build --release -p vectors-cli
 ./target/release/vectors --help
@@ -19,5 +19,5 @@ The binary lands at `target/release/vectors`.
 ## Prebuilt binary
 
 A prebuilt `vectors` binary is attached to the rolling
-[`vectors-latest`](https://github.com/hieudoanm/vectors/releases/tag/vectors-latest)
+[`vectors-latest`](https://github.com/hieudoanm/open.vectors/releases/tag/vectors-latest)
 release; `crates/vectors-cli/scripts/install.sh` downloads it.

@@ -4,7 +4,7 @@ version = "0.0.1"
 edition = "2021"
 description = "Zed extension: convert images to SVG via the vectors CLI"
 license = "MIT"
-repository = "https://github.com/hieudoanm/vectors"
+repository = "https://github.com/hieudoanm/open.vectors"
 
 [lib]
 crate-type = ["cdylib"]

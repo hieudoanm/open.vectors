@@ -6,11 +6,11 @@ The landing package is a Next.js **static export** (`output: "export"` →
 `packages/landing/out/`). Production builds set:
 
 ```ts
-basePath = '/vectors';
-assetPrefix = '/vectors';
+basePath = '/open.vectors';
+assetPrefix = '/open.vectors';
 ```
 
-so the site lives at <https://hieudoanm.github.io/vectors/>; the atlas index is <https://hieudoanm.github.io/vectors/maps/>.
+so the site lives at <https://hieudoanm.github.io/open.vectors/>; the atlas index is <https://hieudoanm.github.io/open.vectors/maps/>.
 
 > `public/` assets bypass `basePath` — always reference them through
 > `src/lib/paths.ts` (`BASE`, `mapUrl`).
@@ -32,4 +32,4 @@ cd packages/landing && pnpm exec serve out   # or any static server
 ```
 
 Note: locally `NODE_ENV=development` leaves `basePath` empty, so `pnpm dev`
-serves at `/`; the `/vectors` prefix only applies to production builds.
+serves at `/`; the `/open.vectors` prefix only applies to production builds.

@@ -4,7 +4,7 @@ import Downloads, { metadata } from '../page';
 
 const html = renderToStaticMarkup(<Downloads />);
 const RELEASES =
-  'https://github.com/hieudoanm/vectors/releases/latest/download';
+  'https://github.com/hieudoanm/open.vectors/releases/latest/download';
 
 describe('downloads page', () => {
   it('exports downloads metadata', () => {
@@ -14,7 +14,7 @@ describe('downloads page', () => {
 
   it('renders the intro with a link to the latest release', () => {
     expect(html).toContain(
-      'https://github.com/hieudoanm/vectors/releases/latest'
+      'https://github.com/hieudoanm/open.vectors/releases/latest'
     );
     expect(html).toContain('latest release');
   });

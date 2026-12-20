@@ -14,11 +14,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hieudoanm/vectors.git"
+    "url": "git+https://github.com/hieudoanm/open.vectors.git"
   },
-  "homepage": "https://github.com/hieudoanm/vectors",
+  "homepage": "https://github.com/hieudoanm/open.vectors",
   "bugs": {
-    "url": "https://github.com/hieudoanm/vectors/issues"
+    "url": "https://github.com/hieudoanm/open.vectors/issues"
   },
   "categories": [
     "Other"

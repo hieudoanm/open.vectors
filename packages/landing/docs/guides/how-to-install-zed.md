@@ -3,16 +3,18 @@
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://github.com/hieudoanm/vectors/master/scripts/install.sh | bash -- --zed
+curl -fsSL https://github.com/hieudoanm/open.vectors/master/scripts/install.sh | bash -- --zed
 ```
 
 The script downloads `extension-zed-vectors.tar.gz` from the
-[latest release](https://github.com/hieudoanm/vectors/releases/latest), extracts
-it to `~/.local/share/vectors/zed-extension`, and prints the install command.
+[latest release](https://github.com/hieudoanm/open.vectors/releases/latest),
+extracts it to `~/.local/share/open.vectors/zed-extension`, and prints the
+install command.
 
 ## Option 2: manual download
 
-1. Open the [downloads page](https://hieudoanm.github.io/vectors/downloads/) and
+1. Open the
+   [downloads page](https://hieudoanm.github.io/open.vectors/downloads/) and
    download **Zed** under **Editor Extensions** —
    `extension-zed-vectors.tar.gz`.
 2. Extract the archive:

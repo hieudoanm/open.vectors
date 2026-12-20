@@ -1,6 +1,6 @@
 # docs — svg.maps
 
-Specification and reference documentation for the svg.maps collection, now merged into the vectors workspace. Technical paths refer to its current home: the catalog is `packages/libs/maps` (`@vectors/maps`), the gallery is part of `packages/landing`, and the public atlas lives under `/vectors/maps/`.
+Specification and reference documentation for the svg.maps collection, now merged into the vectors workspace. Technical paths refer to its current home: the catalog is `packages/libs/maps` (`@vectors/maps`), the gallery is part of `packages/landing`, and the public atlas lives under `/open.vectors/maps/`.
 
 | Doc                                                    | Covers                                            |
 | ------------------------------------------------------ | ------------------------------------------------- |

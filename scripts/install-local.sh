@@ -141,7 +141,7 @@ EOF
 install_chrome() {
   build_extension
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/vectors/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/open.vectors/chrome-extension"
   mkdir -p "$dir"
   unzip -q -o "$BROWSER_DIR/download/vectors-v3.zip" -d "$dir"
   log "Unpacked extension to $dir"

@@ -16,7 +16,7 @@ vectors workspace.
 - One generated catalog (`packages/libs/maps/src/maps.ts`) is the single source of
   truth for code, name, region, group, file path, and geo metadata.
 - The gallery is a fully static site — no server, no client data fetching —
-  deployed to GitHub Pages at `https://hieudoanm.github.io/vectors/maps/`.
+  deployed to GitHub Pages at `https://hieudoanm.github.io/open.vectors/maps/`.
 
 ## Non-goals
 

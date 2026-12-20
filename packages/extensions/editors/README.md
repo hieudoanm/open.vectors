@@ -1,6 +1,6 @@
 # vectors — editor extensions
 
-Editor integrations for [vectors](https://github.com/hieudoanm/vectors) —
+Editor integrations for [vectors](https://github.com/hieudoanm/open.vectors) —
 PNG/JPEG → SVG conversion inside the editor, powered by the same
 `vectors-core` tracer as the CLI, landing converter, and browser extension.
 

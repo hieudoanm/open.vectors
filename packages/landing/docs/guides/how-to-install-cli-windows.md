@@ -8,7 +8,7 @@ run it from **Git Bash** or **WSL** — or download the binary manually.
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://github.com/hieudoanm/vectors/master/scripts/install.sh | bash
+curl -fsSL https://github.com/hieudoanm/open.vectors/master/scripts/install.sh | bash
 ```
 
 The script detects Windows and downloads
@@ -17,7 +17,8 @@ The script detects Windows and downloads
 
 ## Option 2: manual download
 
-1. Open the [downloads page](https://hieudoanm.github.io/vectors/downloads/) and
+1. Open the
+   [downloads page](https://hieudoanm.github.io/open.vectors/downloads/) and
    download **Windows** under **CLI** —
    `cli-vectors-x86_64-pc-windows-msvc.exe`.
 2. Rename it to `vectors.exe` and place it in a directory on your `PATH` (for

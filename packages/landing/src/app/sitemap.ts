@@ -4,7 +4,7 @@ import { MAPS } from '@vectors/maps';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/vectors/';
+const SITE_URL = 'https://hieudoanm.github.io/open.vectors/';
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const docs = getDocPages().map((p) => ({
