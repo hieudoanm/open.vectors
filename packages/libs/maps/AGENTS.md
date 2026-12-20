@@ -1,4 +1,4 @@
-# AGENTS.md — `packages/maps`
+# AGENTS.md — `packages/libs/maps`
 
 `@vectors/maps` is the generated catalog contract for the SVG map atlas: one
 `SvgMap` entry per country/territory/region/world map, plus lookup and search

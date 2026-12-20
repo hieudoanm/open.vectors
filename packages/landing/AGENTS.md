@@ -35,8 +35,8 @@ pnpm run test     # vitest
   `data-theme`; keep the init script and toggle storage key in sync.
 - Conversion runs fully client-side via `@vectors/core` wasm — keep the
   graceful-degradation path when wasm is unavailable.
-- The map catalog comes from `@vectors/maps`; `packages/maps/src/maps.ts` is
-  generated. Run `python3 scripts/generate-maps.py` from the repository root
+- The map catalog comes from `@vectors/maps`; `packages/libs/maps/src/maps.ts`
+  is generated. Run `python3 scripts/generate-maps.py` from the repository root
   after adding, removing, or moving SVGs. Use `mapUrl`/`variantUrl` for raw
   public asset URLs so the `/vectors` production prefix is preserved.
 - Downloads page asset names must match `packages/extensions/browsers`

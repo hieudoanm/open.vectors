@@ -1,6 +1,6 @@
 # 05 — Data Model
 
-## `SvgMap` (packages/maps/src/maps.ts — generated)
+## `SvgMap` (packages/libs/maps/src/maps.ts — generated)
 
 ```ts
 export type MapRegion =

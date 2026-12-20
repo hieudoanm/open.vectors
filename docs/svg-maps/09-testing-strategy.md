@@ -2,7 +2,7 @@
 
 ## Unit / contract tests
 
-- `packages/maps/tests/maps.test.ts` (Vitest) enforces the catalog contract:
+- `packages/libs/maps/tests/maps.test.ts` (Vitest) enforces the catalog contract:
   - exactly **226** entries, unique `code`s;
   - every `file` matches `<region>/<group>/<code>.svg` (or `world/<code>.svg`);
   - every `region` is in `MAP_REGIONS`;

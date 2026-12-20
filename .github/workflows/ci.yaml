@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/maps
+        working-directory: packages/libs/maps
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -53,4 +53,4 @@ jobs:
         working-directory: .
         run: |
           python3 scripts/generate-maps.py
-          git diff --exit-code -- packages/maps/src/maps.ts
+          git diff --exit-code -- packages/libs/maps/src/maps.ts

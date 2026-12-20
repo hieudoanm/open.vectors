@@ -13,7 +13,7 @@ vectors/
 │   │       ├── components/        # molecules/ (shared, byte-identical) + routes/maps/MapGallery
 │   │       └── lib/paths.ts       # BASE + mapUrl() — required for public/ assets
 │   └── maps/       # @vectors/maps — SvgMap types + catalog + search helpers
-├── scripts/generate-maps.py       # SVG scan → packages/maps/src/maps.ts
+├── scripts/generate-maps.py       # SVG scan → packages/libs/maps/src/maps.ts
 └── .github/workflows/ci.yaml      # landing-build → Pages deploy; maps-quality job
 ```
 
@@ -21,7 +21,7 @@ vectors/
 
 ```text
 public/maps/**/*.svg ──scan──▶ scripts/generate-maps.py ──emit──▶
-packages/maps/src/maps.ts (MAPS, MAP_REGIONS)
+packages/libs/maps/src/maps.ts (MAPS, MAP_REGIONS)
         │ transpilePackages: ['@vectors/maps']
         ▼
 Next.js build: generateStaticParams() → /maps/<code>/ per entry

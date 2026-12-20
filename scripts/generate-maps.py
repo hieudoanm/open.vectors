@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate packages/maps/src/maps.ts by scanning
+"""Generate packages/libs/maps/src/maps.ts by scanning
 packages/landing/public/maps/<region>/<group>/<code>.svg
 (world/ files sit directly under world/).
 Region and group come from the folder path; names come from NAMES below."""
@@ -8,7 +8,7 @@ import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_DIR = os.path.join(ROOT, "packages/landing/public/maps")
 VARIANTS_DIR = os.path.join(ROOT, "packages/landing/public/variants")
-OUT = os.path.join(ROOT, "packages/maps/src/maps.ts")
+OUT = os.path.join(ROOT, "packages/libs/maps/src/maps.ts")
 
 # Top-level folder name -> catalog region
 FOLDERS = {
