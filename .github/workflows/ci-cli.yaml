@@ -1,0 +1,120 @@
+name: CI / CLI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-quality:
+    name: CLI - Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: crates/vectors-cli
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Check Formatting
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Test
+        run: |
+          cargo test --locked
+          cargo test --locked --features eval
+
+  cli-audit:
+    name: CLI - Audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Audit dependencies
+        # The Cargo workspace lives at the repo root (Cargo.toml + Cargo.lock).
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  cli-build:
+    name: CLI - Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # Release binaries are only needed for the master-branch release job;
+    # PRs are covered by the `cli-quality` job.
+    if: github.event_name != 'pull_request'
+    needs: cli-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - macos-26-intel
+          - ubuntu-latest
+          - ubuntu-26.04-arm
+          - windows-latest
+          - windows-11-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build
+        run: cargo build --release --locked -p vectors-cli
+
+      - name: Rename binary for release
+        shell: bash
+        run: |
+          mkdir -p dist
+          case "${{ matrix.os }}" in
+            ubuntu-latest) mv target/release/vectors dist/cli-vectors-x86_64-unknown-linux-gnu ;;
+            ubuntu-26.04-arm) mv target/release/vectors dist/cli-vectors-aarch64-unknown-linux-gnu ;;
+            macos-latest) mv target/release/vectors dist/cli-vectors-aarch64-apple-darwin ;;
+            macos-26-intel) mv target/release/vectors dist/cli-vectors-x86_64-apple-darwin ;;
+            windows-latest) mv target/release/vectors.exe dist/cli-vectors-x86_64-pc-windows-msvc.exe ;;
+            windows-11-arm) mv target/release/vectors.exe dist/cli-vectors-aarch64-pc-windows-msvc.exe ;;
+          esac
+
+      - name: Upload CLI binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cli-vectors-${{ matrix.os }}
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
