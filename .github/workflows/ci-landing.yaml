@@ -1,0 +1,117 @@
+name: CI / Landing
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/landing/**'
+      - '.github/workflows/ci-landing.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'crates/**'
+      - 'packages/maps/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+      - 'assets/**'
+      - 'scripts/**'
+  pull_request:
+    paths:
+      - 'packages/landing/**'
+      - '.github/workflows/ci-landing.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'crates/**'
+      - 'packages/maps/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+      - 'assets/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  landing-build:
+    name: Landing - Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/landing
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build vectors-core (wasm)
+        working-directory: crates/vectors-core
+        run: |
+          make build-wasm
+          ls -la pkg/
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Test
+        run: pnpm run test
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Disable Jekyll
+        run: touch out/.nojekyll
+
+      - name: Upload Pages Artifact
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: packages/landing/out
+          retention-days: 1
+
+  landing-deploy:
+    name: Landing - Deploy
+    needs:
+      - landing-build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5.0.1
