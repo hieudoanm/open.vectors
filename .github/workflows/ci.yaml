@@ -119,62 +119,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  extension-browser:
-    name: Extension - Browser Extension
-    # macOS is required for the Safari .appex packaging step (xcodebuild).
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: 'pnpm'
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Build vectors-core (wasm)
-        working-directory: crates/vectors-core
-        run: make build-wasm
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Package extension
-        working-directory: packages/extensions/browsers
-        run: make package
-
-      # Requires macOS + Xcode — produces download/vectors-safari.zip
-      # (Vectors.app with the .appex in PlugIns, ad-hoc signed); the
-      # prefix step below renames it to extension-browser-vectors-safari.zip.
-      - name: Package Safari extension
-        working-directory: packages/extensions/browsers
-        run: make safari
-
-      - name: Prefix artifact names
-        run: |
-          cd packages/extensions/browsers/download
-          for f in *; do mv "$f" "extension-browser-$f"; done
-
-      - name: Upload extension artifacts
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: extension-browser
-          path: packages/extensions/browsers/download/*
-          if-no-files-found: error
-          retention-days: 7
-
   extension-vscode:
     name: Extension - VS Code Extension
     runs-on: ubuntu-latest
@@ -297,7 +241,6 @@ jobs:
     name: Release
     needs:
       - cli-build
-      - extension-browser
       - extension-vscode
       - extension-zed
       - extension-jetbrains
@@ -308,31 +251,43 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
       - name: Download CLI artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           path: dist
           pattern: cli-vectors-*
           merge-multiple: true
-
       - name: Download extension artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           path: dist
           pattern: extension-*
           merge-multiple: true
-
+      - name: Download browser extension artifacts (ci-browsers-extensions)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-browsers-extensions.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-browsers-extensions run for ${sha}" >&2
+            exit 1
+          fi
+          gh run download "${run_id}" --name 'extension-browser' --dir dist
       - name: List artifacts to verify
         run: ls -la dist/
-
       - name: Delete existing latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest || true
-
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

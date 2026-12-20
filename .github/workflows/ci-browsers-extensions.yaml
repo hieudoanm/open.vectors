@@ -1,0 +1,74 @@
+name: CI / Browser Extensions
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension-browser:
+    name: Extension - Browser Extension
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build vectors-core (wasm)
+        working-directory: crates/vectors-core
+        run: make build-wasm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Package extension
+        working-directory: packages/extensions/browsers
+        run: make package
+
+      # Requires macOS + Xcode — produces download/vectors-safari.zip
+      # (Vectors.app with the .appex in PlugIns, ad-hoc signed); the
+      # prefix step below renames it to extension-browser-vectors-safari.zip.
+      - name: Package Safari extension
+        working-directory: packages/extensions/browsers
+        run: make safari
+
+      - name: Prefix artifact names
+        run: |
+          cd packages/extensions/browsers/download
+          for f in *; do mv "$f" "extension-browser-$f"; done
+
+      - name: Upload extension artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-browser
+          path: packages/extensions/browsers/download/*
+          if-no-files-found: error
+          retention-days: 7
