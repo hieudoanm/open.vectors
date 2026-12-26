@@ -38,7 +38,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -85,7 +87,7 @@ jobs:
         run: pnpm run lint
 
       - name: Test
-        run: pnpm run test
+        run: pnpm run test:coverage
 
       - name: Build
         run: pnpm run build
