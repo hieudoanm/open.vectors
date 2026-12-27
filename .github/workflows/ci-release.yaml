@@ -81,6 +81,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name 'extension-browser' --dir dist
+          gh run download "${run_id}" --name 'extension-browser-safari' --dir dist
       - name: List artifacts to verify
         run: ls -la dist/
       - name: Delete existing latest release
