@@ -1,8 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { convertImage } from '../features/tracing/convert.js';
-import { installChrome, listeners } from '../test-utils/chrome.js';
+import { convertImage } from '../../features/tracing/convert.js';
+import { installChrome, listeners } from '../../test-utils/chrome.js';
 
-vi.mock('../features/tracing/convert.js', () => ({
+vi.mock('../../features/tracing/convert.js', () => ({
   convertImage: vi.fn(),
 }));
 
@@ -19,7 +19,7 @@ type Handler = (
 const handler = (): Handler => listeners('runtimeMessage')[0] as Handler;
 
 beforeAll(async () => {
-  await import('./offscreen.js');
+  await import('../offscreen.js');
 });
 
 beforeEach(() => {

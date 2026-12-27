@@ -4,7 +4,7 @@ import {
   fire,
   installChrome,
   resetChrome,
-} from '../test-utils/chrome.js';
+} from '../../test-utils/chrome.js';
 
 installChrome();
 
@@ -13,7 +13,7 @@ const download = chromeMock.downloads.download as ReturnType<typeof vi.fn>;
 const notify = chromeMock.notifications.create as ReturnType<typeof vi.fn>;
 
 beforeAll(async () => {
-  await import('./index.js');
+  await import('../index.js');
 });
 
 beforeEach(() => {

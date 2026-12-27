@@ -4,7 +4,7 @@ import {
   chromeMock,
   installChrome,
   resetChrome,
-} from '../test-utils/chrome.js';
+} from '../../test-utils/chrome.js';
 
 installChrome();
 
@@ -12,7 +12,7 @@ const sendMessage = chromeMock.runtime.sendMessage as ReturnType<typeof vi.fn>;
 
 beforeAll(async () => {
   sendMessage.mockResolvedValue({ ok: true });
-  await import('./index.js');
+  await import('../index.js');
 });
 
 beforeEach(() => {

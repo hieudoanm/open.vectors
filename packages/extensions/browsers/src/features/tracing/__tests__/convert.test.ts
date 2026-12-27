@@ -17,7 +17,7 @@ vi.mock('@vectors/core', () => ({
 
 const { free, fromBytes, trace } = mocks;
 
-import { convertImage } from './convert.js';
+import { convertImage } from '../convert.js';
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4, 5]);
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2]);

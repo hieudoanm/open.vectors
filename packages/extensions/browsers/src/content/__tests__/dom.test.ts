@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { findImageSrc } from './dom.js';
+import { findImageSrc } from '../dom.js';
 
 const img = (src: string): HTMLImageElement => {
   const el = document.createElement('img');

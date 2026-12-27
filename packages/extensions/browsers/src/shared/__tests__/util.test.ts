@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fileNameFor } from './util.js';
+import { fileNameFor } from '../util.js';
 
 describe('fileNameFor', () => {
   beforeEach(() => {
