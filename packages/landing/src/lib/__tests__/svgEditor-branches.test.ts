@@ -142,10 +142,8 @@ describe('duplicateEditorElement and paint order', () => {
       rect.getAttribute(EDITOR_ID_ATTR)
     );
 
-    const id = rect.getAttribute(EDITOR_ID_ATTR)!;
-    for (const dir of ['up', 'down', 'top', 'bottom'] as const) {
-      moveElementInPaintOrder(root, id, dir);
-    }
+    moveElementInPaintOrder(rect, 'up');
+    moveElementInPaintOrder(rect, 'down');
     expect(serializeSvg(root)).toContain('rect');
   });
 
@@ -153,7 +151,7 @@ describe('duplicateEditorElement and paint order', () => {
     const root = parse('<svg xmlns="http://www.w3.org/2000/svg"></svg>');
     const orphan = root.ownerDocument.createElement('rect');
     expect(duplicateEditorElement(root, orphan as never)).toBeNull();
-    expect(moveElementInPaintOrder(root, 'missing', 'up')).toBe(false);
+    expect(moveElementInPaintOrder(orphan, 'up')).toBe(false);
   });
 });
 

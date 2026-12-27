@@ -8,13 +8,11 @@ const noop = () => {};
 
 describe('SectionHead', () => {
   it('renders with all props', () => {
-    const { container } = render(
-      <SectionHead eyebrow="e" title="t" description="d" />
-    );
+    const { container } = render(<SectionHead title="t" description="d" />);
     expect(container.textContent).toContain('t');
   });
   it('renders minimal props', () => {
-    const { container } = render(<SectionHead title="only" />);
+    const { container } = render(<SectionHead title="only" description="" />);
     expect(container.textContent).toContain('only');
   });
 });

@@ -52,8 +52,7 @@ beforeAll(() => {
         return new FakePoint(this.x, this.y);
       }
     }
-    // @ts-expect-error patch global
-    globalThis.DOMPoint = globalThis.DOMPoint ?? FakePoint;
+    globalThis.DOMPoint = globalThis.DOMPoint ?? (FakePoint as never);
     if (
       !(
         'matrixTransform' in
