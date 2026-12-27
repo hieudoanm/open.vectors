@@ -425,9 +425,10 @@ const SvgEditor: FC = () => {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
+      const target = event.target;
       if (
-        target?.closest('input, textarea, select, [contenteditable="true"]')
+        target instanceof Element &&
+        target.closest('input, textarea, select, [contenteditable="true"]')
       ) {
         return;
       }
