@@ -40,22 +40,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          node-version-file: .nvmrc
-          cache: 'pnpm'
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2.9.3
+          install: node rust
 
       - name: Build vectors-core (wasm)
         working-directory: crates/vectors-core
@@ -86,16 +74,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-wasip2
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          workspaces: packages/extensions/editors/zed
 
       - name: Package extension
         working-directory: packages/extensions/editors/zed
