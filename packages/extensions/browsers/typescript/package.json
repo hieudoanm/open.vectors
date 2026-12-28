@@ -15,8 +15,7 @@
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
     "clean": "rimraf dist pkg",
-    "package": "make package",
-    "safari": "make safari"
+    "package": "make package"
   },
   "dependencies": {
     "@vectors/core": "workspace:*"
