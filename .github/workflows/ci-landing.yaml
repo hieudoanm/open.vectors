@@ -57,15 +57,7 @@ jobs:
       - name: Set up Node.js via ovm
         uses: hieudoanm/open.version.manager@master
         with:
-          install: node
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
+          install: node rust
       - name: Build vectors-core (wasm)
         working-directory: crates/vectors-core
         run: |
