@@ -7,13 +7,29 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'packages/extensions/editors/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/ci-editors-extensions.yaml'
   pull_request:
     branches:
       - master
+    paths:
+      - 'packages/extensions/editors/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/ci-editors-extensions.yaml'
   workflow_dispatch:
 
 concurrency:
-  group: ci-editors-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-editors-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -53,7 +69,9 @@ jobs:
         run: pnpm package
 
       - name: Prefix artifact name
-        run: mv packages/extensions/editors/vscode/build/vectors-vscode.vsix packages/extensions/editors/vscode/build/extension-vscode-vectors.vsix
+        run:
+          mv packages/extensions/editors/vscode/build/vectors-vscode.vsix
+          packages/extensions/editors/vscode/build/extension-vscode-vectors.vsix
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
@@ -109,7 +127,11 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*', 'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
+          key:
+            ${{ runner.os }}-gradle-${{
+            hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*',
+            'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties')
+            }}
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: Build plugin

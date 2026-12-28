@@ -7,13 +7,29 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'packages/extensions/browsers/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/ci-browsers-extensions.yaml'
   pull_request:
     branches:
       - master
+    paths:
+      - 'packages/extensions/browsers/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/ci-browsers-extensions.yaml'
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
