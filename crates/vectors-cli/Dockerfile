@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- Build Stage ---
-FROM rust:1.100.1-alpine AS builder
+FROM rust:1.101.0-alpine AS builder
 
 # musl-dev is required for the static-libc link that lets the binary run on a
 # scratch-like runtime.
