@@ -1,20 +1,23 @@
 //! Thin CLI shell: parse flags, call the library, report.
 
+mod figlet;
+
 use anyhow::{Context, Result};
 use clap::CommandFactory;
 use clap::Parser;
 use std::io::{IsTerminal, Write};
 use std::path::Path;
 use std::process::ExitCode;
-use vectors::pipeline::{trace_verbose, TraceStats, Traced};
+use vectors::pipeline::{TraceStats, Traced, trace_verbose};
 use vectors::preprocess;
-use vectors::{to_svg, Error, Raster, SvgDocument, SvgOptions};
+use vectors::{Error, Raster, SvgDocument, SvgOptions, to_svg};
 use vectors_cli::args::{Cli, Command, McpCommand};
 use vectors_cli::debug::DebugWriter;
-use vectors_cli::options::{render_options, TracingArgs};
-use vectors_cli::server::{router, ServerConfig};
+use vectors_cli::options::{TracingArgs, render_options};
+use vectors_cli::server::{ServerConfig, router};
 
 fn main() -> ExitCode {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     match run(&cli) {
         Ok(true) => ExitCode::SUCCESS,
@@ -111,7 +114,7 @@ fn run(cli: &Cli) -> Result<bool> {
             return Err(Error::Config(
                 "this build omits the measurement tools; rebuild with `--features eval`".into(),
             )
-            .into())
+            .into());
         }
     };
     Ok(clean)
