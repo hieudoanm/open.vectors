@@ -29,7 +29,7 @@
     "jsdom": "31.3.0",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2",
