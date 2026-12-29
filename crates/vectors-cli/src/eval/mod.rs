@@ -60,7 +60,7 @@ pub use golden::GoldenImage;
 pub use metrics::PixelMetrics;
 pub use perceptual::PerceptualMetrics;
 pub use render::Rendered;
-pub use report::{measure, ImageReport, LossWeights, Measurement, TraceConfigRecord};
+pub use report::{ImageReport, LossWeights, Measurement, TraceConfigRecord, measure};
 pub use suite::SuiteRun;
 pub use sweep::{Parameter, Sweep, SweepPoint};
 pub use vectors::core::color::Rgba;
@@ -70,8 +70,8 @@ pub use vectors::core::raster::Raster;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vectors::vector::svg::SvgOptions;
     use vectors::TraceConfig;
+    use vectors::vector::svg::SvgOptions;
 
     #[test]
     fn an_emitted_svg_round_trips_back_into_a_raster() {

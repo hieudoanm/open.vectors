@@ -1,7 +1,5 @@
 //! Thin CLI shell: parse flags, call the library, report.
 
-mod figlet;
-
 use anyhow::{Context, Result};
 use clap::CommandFactory;
 use clap::Parser;
@@ -17,7 +15,7 @@ use vectors_cli::options::{TracingArgs, render_options};
 use vectors_cli::server::{ServerConfig, router};
 
 fn main() -> ExitCode {
-    eprintln!("{}", figlet::self_banner());
+    eprintln!("{}", vectors_cli::figlet::self_banner());
     let cli = Cli::parse();
     match run(&cli) {
         Ok(true) => ExitCode::SUCCESS,

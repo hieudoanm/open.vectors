@@ -6,7 +6,7 @@ mod tool;
 
 use anyhow::Result;
 use protocol::{Request, Response};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::io::{BufRead, Write};
 
 const MAX_FRAME_BYTES: usize = 8 * 1024 * 1024;

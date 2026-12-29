@@ -12,9 +12,10 @@ pub mod commands;
 pub mod debug;
 #[cfg(feature = "eval")]
 pub mod eval;
+pub mod figlet;
 pub mod mcp;
 pub mod options;
 pub mod server;
 
 pub use args::{Cli, Command, Detail, McpCommand};
-pub use options::{render_options, TracingArgs};
+pub use options::{TracingArgs, render_options};

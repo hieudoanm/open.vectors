@@ -167,7 +167,7 @@ fn palette_color(map: &LabelMap, label: u32) -> Rgba {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vectors::preprocess::{label, ColorMode};
+    use vectors::preprocess::{ColorMode, label};
 
     fn map_from(pixels: Vec<[u8; 4]>, width: u32, height: u32) -> LabelMap {
         let raster = Raster::new(width, height, pixels).expect("valid raster");

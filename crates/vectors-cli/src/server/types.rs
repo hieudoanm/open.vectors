@@ -1,9 +1,9 @@
 //! Request and response payloads for the HTTP API, plus the error type that
 //! every non-2xx response is rendered from.
 
+use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use axum::Json;
 use serde::{Deserialize, Serialize};
 use vectors::pipeline::config::TraceConfig;
 use vectors::pipeline::trace::TraceStats;

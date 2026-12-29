@@ -10,12 +10,12 @@ mod handlers;
 mod types;
 
 pub use types::{
-    ApiError, Health, ImageInfo, InfoQuery, ServerConfig, StatsInfo, SwatchInfo, TraceOverrides,
-    TraceResponse, MAX_UPLOAD_BYTES,
+    ApiError, Health, ImageInfo, InfoQuery, MAX_UPLOAD_BYTES, ServerConfig, StatsInfo, SwatchInfo,
+    TraceOverrides, TraceResponse,
 };
 
-use axum::routing::{get, post};
 use axum::Router;
+use axum::routing::{get, post};
 use std::sync::Arc;
 
 use handlers::{health, info, vectors};

@@ -5,7 +5,7 @@
 //! against every image in the suite rather than the one on screen, and a
 //! regression in one category cannot hide behind an improvement in another.
 
-use crate::eval::diff::{SuiteDiff, DEFAULT_TOLERANCE};
+use crate::eval::diff::{DEFAULT_TOLERANCE, SuiteDiff};
 use crate::eval::report::ImageReport;
 use serde::{Deserialize, Serialize};
 use std::path::Path;

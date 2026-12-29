@@ -10,11 +10,11 @@ use crate::eval::metrics::PixelMetrics;
 use crate::eval::perceptual::PerceptualMetrics;
 use serde::{Deserialize, Serialize};
 use std::time::Instant;
+use vectors::Raster;
 use vectors::core::color::Rgba;
 use vectors::core::error::Result;
 use vectors::pipeline::config::TraceConfig;
-use vectors::vector::svg::{to_svg, SvgOptions};
-use vectors::Raster;
+use vectors::vector::svg::{SvgOptions, to_svg};
 
 /// Weights for the loss of §9, so accuracy and simplicity trade off explicitly.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]

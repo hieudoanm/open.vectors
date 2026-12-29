@@ -1,18 +1,18 @@
 //! Request handlers, one per route, plus the multipart field reader.
 
+use super::ServerConfig;
 use super::decode::{decode_base64, swatch_info};
 use super::types::{
     ApiError, Health, ImageInfo, InfoQuery, StatsInfo, TraceOverrides, TraceResponse,
 };
-use super::ServerConfig;
-use axum::extract::{Multipart, Query, State};
-use axum::http::{header, HeaderMap};
-use axum::response::{IntoResponse, Response};
 use axum::Json;
+use axum::extract::{Multipart, Query, State};
+use axum::http::{HeaderMap, header};
+use axum::response::{IntoResponse, Response};
 use std::sync::Arc;
 use vectors::core::raster::Raster;
 use vectors::pipeline::trace::trace;
-use vectors::vector::svg::{to_svg, SvgOptions};
+use vectors::vector::svg::{SvgOptions, to_svg};
 
 /// `GET /health` — liveness probe for orchestrators.
 pub async fn health() -> Json<Health> {

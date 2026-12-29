@@ -1,8 +1,8 @@
 use crate::options::parse_color;
 use base64::Engine;
 use serde::Deserialize;
-use serde_json::{json, Value};
-use vectors::{to_svg, Raster, SvgOptions, TraceConfig};
+use serde_json::{Value, json};
+use vectors::{Raster, SvgOptions, TraceConfig, to_svg};
 
 pub fn definition() -> Value {
     json!({

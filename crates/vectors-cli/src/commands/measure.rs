@@ -6,8 +6,8 @@
 //! next to the geometry that produced them.
 
 use crate::debug::DebugWriter;
-use crate::eval::report::LossWeights;
 use crate::eval::SuiteRun;
+use crate::eval::report::LossWeights;
 use crate::options::TracingArgs;
 use anyhow::{Context, Result};
 use std::path::Path;

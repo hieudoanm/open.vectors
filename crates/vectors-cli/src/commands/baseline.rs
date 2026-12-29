@@ -7,7 +7,7 @@
 
 use crate::eval::diff::Status;
 use crate::eval::report::LossWeights;
-use crate::eval::{baseline::SCHEMA, Baseline, SuiteRun};
+use crate::eval::{Baseline, SuiteRun, baseline::SCHEMA};
 use crate::options::TracingArgs;
 use anyhow::{Context, Result};
 use std::path::Path;
