@@ -1,6 +1,7 @@
 # open.vectors
 
-[![CI](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml?branch=master)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
@@ -10,44 +11,24 @@ Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
 ![vectors tracing pipeline — quantize, segment, contour, fit, emit](assets/demo/gif/demo.gif)
 
-**Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline.**
+**Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG
+at any size — entirely offline.**
 
-vectors is a classical raster-to-vector tracer written from scratch in Rust. It quantizes an image into a palette, segments pixels into regions, walks their boundaries, simplifies the result, fits Bézier curves, and emits SVG. No machine-learning models, no network calls, no service dependency — and the same input always produces byte-identical output.
+vectors is a classical raster-to-vector tracer written from scratch in Rust. It
+quantizes an image into a palette, segments pixels into regions, walks their
+boundaries, simplifies the result, fits Bézier curves, and emits SVG. No
+machine-learning models, no network calls, no service dependency — and the same
+input always produces byte-identical output.
 
-The tracer ships as a CLI, an HTTP API, an MCP server, a Rust library (compiled to WebAssembly for the web app), and a Next.js landing page with an in-browser converter and local SVG editor.
-
-## Table of Contents
-
-- [vectors](#vectors)
-  - [Table of Contents](#table-of-contents)
-  - [The Problem](#the-problem)
-  - [The Solution](#the-solution)
-  - [Features](#features)
-    - [Tracing](#tracing)
-    - [Surfaces](#surfaces)
-    - [SVG → PNG](#svg--png)
-    - [Quality harness (optional)](#quality-harness-optional)
-  - [Key Benefits](#key-benefits)
-  - [Get Started](#get-started)
-    - [Prerequisites](#prerequisites)
-    - [Build the CLI](#build-the-cli)
-    - [Convert your first image](#convert-your-first-image)
-    - [Build everything](#build-everything)
-  - [CLI](#cli)
-    - [Examples](#examples)
-  - [How It Works](#how-it-works)
-  - [Measuring Quality](#measuring-quality)
-  - [Crates and Packages](#crates-and-packages)
-  - [Use Cases](#use-cases)
-  - [Why This Project?](#why-this-project)
-  - [Project Status and Trust](#project-status-and-trust)
-  - [Community and Contributions](#community-and-contributions)
-  - [Call to Action](#call-to-action)
-  - [License](#license)
+The tracer ships as a CLI, an HTTP API, an MCP server, a Rust library (compiled
+to WebAssembly for the web app), and a Next.js landing page with an in-browser
+converter and local SVG editor.
 
 ## The Problem
 
-Turning a raster logo back into usable vector paths is usually either an online upload form, a heavyweight design tool, or a black box that changes its output between runs. A practical tracer needs to:
+Turning a raster logo back into usable vector paths is usually either an online
+upload form, a heavyweight design tool, or a black box that changes its output
+between runs. A practical tracer needs to:
 
 - Accept ordinary PNG and JPEG input without a pre-processing step.
 - Handle colour palettes, transparency, holes, and anti-aliasing.
@@ -60,9 +41,17 @@ vectors is built around those constraints.
 
 ## The Solution
 
-vectors runs one linear pipeline — raster → preprocess → segment → contour → simplify → Bézier → vector model → SVG — where each stage consumes the previous stage's type and knows nothing about how the next one is rendered. The tracer is deterministic by construction (no RNG, no hash-order dependence), and is measured by rasterizing its own SVG output with an independent renderer rather than by eyeballing the paths.
+vectors runs one linear pipeline — raster → preprocess → segment → contour →
+simplify → Bézier → vector model → SVG — where each stage consumes the previous
+stage's type and knows nothing about how the next one is rendered. The tracer is
+deterministic by construction (no RNG, no hash-order dependence), and is
+measured by rasterizing its own SVG output with an independent renderer rather
+than by eyeballing the paths.
 
-The inverse direction, SVG → PNG, parses the document with `resvg`, draws it straight into a straight-alpha buffer, and encodes it with `image`. Width and height are explicit flags, so the same binary can produce a 512 px icon or a 4096 px comparison raster.
+The inverse direction, SVG → PNG, parses the document with `resvg`, draws it
+straight into a straight-alpha buffer, and encodes it with `image`. Width and
+height are explicit flags, so the same binary can produce a 512 px icon or a
+4096 px comparison raster.
 
 ![Raster input next to the traced SVG re-rendered at the same size](assets/demo/png/before-after.png)
 
@@ -70,21 +59,33 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 
 ### Tracing
 
-- **Palette and binary modes** — median-cut colour quantization (default 8 colours) or a single luminance threshold for black-and-white output.
-- **8-connected segmentation** — flood fill per region, with an area filter for anti-aliasing specks.
-- **Proper holes** — outer contour plus holes per path, emitted with `fill-rule="evenodd"`.
+- **Palette and binary modes** — median-cut colour quantization (default 8
+  colours) or a single luminance threshold for black-and-white output.
+- **8-connected segmentation** — flood fill per region, with an area filter for
+  anti-aliasing specks.
+- **Proper holes** — outer contour plus holes per path, emitted with
+  `fill-rule="evenodd"`.
 - **Douglas–Peucker simplification** — fewer points without moving the shape.
 - **Least-squares Bézier fitting** — fit–measure–split, tunable per pixel.
-- **Debug artefacts** — `--debug-dir` writes the quantized image, regions, curves, and curve SVG so you can see which stage went wrong.
+- **Debug artefacts** — `--debug-dir` writes the quantized image, regions,
+  curves, and curve SVG so you can see which stage went wrong.
 
 ### Surfaces
 
-- **CLI** — one command for a single file; omit the output path to stream SVG to stdout.
-- **HTTP API** — `vectors serve` exposes `/health`, `/info`, and `POST /vectors` (multipart or URL-safe base64), with per-request overrides.
-- **MCP server** — `vectors mcp serve` speaks newline-delimited JSON-RPC on stdio and advertises a `vectors_trace` tool for agent clients.
-- **Library** — `trace`, `to_svg`, `Raster`, `TraceConfig`, and `SvgOptions`; `VectorImage` is SVG-independent so another serializer is additive.
-- **Web app** — a Next.js landing page with an in-browser converter that runs the same tracer compiled to WebAssembly; conversion happens entirely client-side.
-- **SVG editor** — a local browser editor at `/editor/` for opening or tracing SVG, dragging shapes, managing layers, editing geometry/paint/markup, and exporting clean SVG.
+- **CLI** — one command for a single file; omit the output path to stream SVG to
+  stdout.
+- **HTTP API** — `vectors serve` exposes `/health`, `/info`, and `POST /vectors`
+  (multipart or URL-safe base64), with per-request overrides.
+- **MCP server** — `vectors mcp serve` speaks newline-delimited JSON-RPC on
+  stdio and advertises a `vectors_trace` tool for agent clients.
+- **Library** — `trace`, `to_svg`, `Raster`, `TraceConfig`, and `SvgOptions`;
+  `VectorImage` is SVG-independent so another serializer is additive.
+- **Web app** — a Next.js landing page with an in-browser converter that runs
+  the same tracer compiled to WebAssembly; conversion happens entirely
+  client-side.
+- **SVG editor** — a local browser editor at `/editor/` for opening or tracing
+  SVG, dragging shapes, managing layers, editing geometry/paint/markup, and
+  exporting clean SVG.
 
 ![In-browser converter — original PNG beside the traced result, byte counts included](assets/demo/png/converter.png)
 
@@ -92,31 +93,39 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 
 ### SVG → PNG
 
-- **Exact or proportional sizing** — `--width` alone preserves the aspect ratio; `--width` and `--height` together set the exact grid.
-- **Transparent by default** — add `--background '#ffffff'` to composite an opaque backdrop.
-- **No extra tooling** — `resvg` comes from the module's `raster` feature, not from a system package.
+- **Exact or proportional sizing** — `--width` alone preserves the aspect ratio;
+  `--width` and `--height` together set the exact grid.
+- **Transparent by default** — add `--background '#ffffff'` to composite an
+  opaque backdrop.
+- **No extra tooling** — `resvg` comes from the module's `raster` feature, not
+  from a system package.
 
 ### Quality harness (optional)
 
-- **Measured accuracy** — `--features eval` adds `eval`, `baseline`, `golden`, and `sweep` subcommands that rasterize the emitted SVG, compare it to the source, and score MAE, PSNR, SSIM, edge agreement, primitives, and bytes.
-- **Committed baselines** — one row per image, so a regression names the image that broke instead of hiding in an average.
-- **Parameter sweeps** — explore `colors`, `threshold`, tolerances, and area limits across the golden suite.
+- **Measured accuracy** — `--features eval` adds `eval`, `baseline`, `golden`,
+  and `sweep` subcommands that rasterize the emitted SVG, compare it to the
+  source, and score MAE, PSNR, SSIM, edge agreement, primitives, and bytes.
+- **Committed baselines** — one row per image, so a regression names the image
+  that broke instead of hiding in an average.
+- **Parameter sweeps** — explore `colors`, `threshold`, tolerances, and area
+  limits across the golden suite.
 
 ## Key Benefits
 
-- **Offline and private** — a static binary with no network calls; images never leave the machine.
-- **Deterministic** — identical input yields byte-identical SVG, which makes fixtures, baselines, and diffs meaningful.
-- **One pipeline, many surfaces** — CLI, HTTP, MCP, library, and desktop all call the same `trace`; the surfaces cannot drift.
-- **Editable output** — real `<path>` geometry with fills and holes, not a bitmap wrapped in SVG.
-- **Bidirectional** — trace raster to SVG and render SVG back to PNG, including sized exports.
-- **Honest quality claims** — accuracy is measured against a committed baseline by rasterizing the actual emitted SVG.
+- **Offline and private** — a static binary with no network calls; images never
+  leave the machine.
+- **Deterministic** — identical input yields byte-identical SVG, which makes
+  fixtures, baselines, and diffs meaningful.
+- **One pipeline, many surfaces** — CLI, HTTP, MCP, library, and desktop all
+  call the same `trace`; the surfaces cannot drift.
+- **Editable output** — real `<path>` geometry with fills and holes, not a
+  bitmap wrapped in SVG.
+- **Bidirectional** — trace raster to SVG and render SVG back to PNG, including
+  sized exports.
+- **Honest quality claims** — accuracy is measured against a committed baseline
+  by rasterizing the actual emitted SVG.
 
 ## Get Started
-
-### Prerequisites
-
-- [Rust](https://rustup.rs/) 1.88 or newer (for the CLI and library).
-- [Node.js](https://nodejs.org/) 26.12.1 and [pnpm](https://pnpm.io/) 12.15.0 (only for the landing page and workspace scripts).
 
 ### Build the CLI
 
@@ -127,9 +136,11 @@ cargo build --release -p vectors-cli
 ./target/release/vectors --help
 ```
 
-The release binary lands at `target/release/vectors` (the workspace target). A prebuilt `vectors`
-binary is also attached to the rolling [`latest`](https://github.com/hieudoanm/open.vectors/releases/tag/latest)
-release — install it with `scripts/install.sh` (or `scripts/install-local.sh` to build from source):
+The release binary lands at `target/release/vectors` (the workspace target). A
+prebuilt `vectors` binary is also attached to the rolling
+[`latest`](https://github.com/hieudoanm/open.vectors/releases/tag/latest)
+release — install it with `scripts/install.sh` (or `scripts/install-local.sh` to
+build from source):
 
 ```sh
 ./scripts/install.sh            # CLI binary (default)
@@ -149,19 +160,19 @@ The same tracer ships as editor and browser extensions:
   [`.xpi`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v2.xpi))
   and Chrome/Edge (MV3
   [`.zip`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v3.zip)).
-- [VS Code extension](packages/extensions/editors/vscode/README.md) — right-click an
-  image in the Explorer → **Convert Image to SVG**
+- [VS Code extension](packages/extensions/editors/vscode/README.md) —
+  right-click an image in the Explorer → **Convert Image to SVG**
   ([`.vsix`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-vscode-vectors.vsix)).
-- [Zed extension](packages/extensions/editors/zed/README.md) — `/vectors <image>`
-  slash command in the assistant panel
+- [Zed extension](packages/extensions/editors/zed/README.md) —
+  `/vectors <image>` slash command in the assistant panel
   ([`.tar.gz`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-zed-vectors.tar.gz)).
-- [JetBrains plugin](packages/extensions/editors/jetbrains/README.md) — right-click an
-  image in the Project view → **Vectors → Convert Image to SVG**
+- [JetBrains plugin](packages/extensions/editors/jetbrains/README.md) —
+  right-click an image in the Project view → **Vectors → Convert Image to SVG**
   ([`.zip`](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-jetbrains-vectors.zip)).
 
 Packages are attached to the `latest` release as `extension-browser-*`,
-`extension-vscode-*`, `extension-zed-*` and `extension-jetbrains-*` assets —
-see [RELEASE.md](RELEASE.md) for all download links.
+`extension-vscode-*`, `extension-zed-*` and `extension-jetbrains-*` assets — see
+[RELEASE.md](RELEASE.md) for all download links.
 
 ### Convert your first image
 
@@ -188,8 +199,8 @@ vectors [OPTIONS] [INPUT] [OUTPUT]
        vectors [OPTIONS] [INPUT] [OUTPUT] <COMMAND>
 ```
 
-The output extension decides the format: PNG/JPEG input traces to `.svg`, while a
-`.png` output rasterizes the result (and is the only valid output for an SVG
+The output extension decides the format: PNG/JPEG input traces to `.svg`, while
+a `.png` output rasterizes the result (and is the only valid output for an SVG
 input). Omit the output path to print SVG to stdout.
 
 ![vectors CLI — trace to SVG, rasterize to PNG, serve over HTTP](assets/demo/png/terminal.png)
@@ -248,8 +259,9 @@ Raster ──► LabelMap ──► Regions ──► Loops ──► Contours �
 | `vector`                               | What shapes exist, and what colour are they?    |
 | `vector::svg`                          | How is this written as SVG?                     |
 
-The pipeline is one-way by design; see [docs/04-architecture.md](docs/04-architecture.md)
-for the stage-by-stage walkthrough.
+The pipeline is one-way by design; see
+[docs/04-architecture.md](docs/04-architecture.md) for the stage-by-stage
+walkthrough.
 
 ## Measuring Quality
 
@@ -292,32 +304,52 @@ cargo run --release --features eval -- sweep tests/golden/images colors 2 4 8 16
 | `packages/extensions/editors/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                             |
 | `docs/`                                 | Architecture, roadmap, packaging, and design notes.                                                                                                           |
 
-The Rust crates share a Cargo workspace rooted at the repository root; run `cargo` commands
-from the root to build or test the whole workspace. Each crate and package has
-its own README and `AGENTS.md` with build and contribution notes.
+The Rust crates share a Cargo workspace rooted at the repository root; run
+`cargo` commands from the root to build or test the whole workspace. Each crate
+and package has its own README and `AGENTS.md` with build and contribution
+notes.
 
 ## Use Cases
 
-- **Logo and icon conversion** — recover editable SVG paths from screenshots, exports, or legacy raster assets.
-- **Asset pipelines** — deterministic conversion in CI or a build step, with a committed baseline guarding quality.
-- **Design tooling** — trace, simplify, and re-render icons at any size without a hosted service.
-- **Agent workflows** — expose the tracer to an MCP client, or call the HTTP API from another service.
-- **Learning computer vision** — a compact, testable implementation of segmentation, contour tracing, and curve fitting.
+- **Logo and icon conversion** — recover editable SVG paths from screenshots,
+  exports, or legacy raster assets.
+- **Asset pipelines** — deterministic conversion in CI or a build step, with a
+  committed baseline guarding quality.
+- **Design tooling** — trace, simplify, and re-render icons at any size without
+  a hosted service.
+- **Agent workflows** — expose the tracer to an MCP client, or call the HTTP API
+  from another service.
+- **Learning computer vision** — a compact, testable implementation of
+  segmentation, contour tracing, and curve fitting.
 
 ## Why This Project?
 
-- **Focused scope** — a tracer with lightweight local editing, not a full design suite or a hosted converter. The algorithms are the point.
-- **Classical first** — every stage is explainable and measurable; ML is a later replacement for one stage, not the starting point.
-- **Deterministic and local** — no accounts, no uploads, no vendor lock-in, no hash-order surprises.
-- **One implementation, many surfaces** — the CLI, API, MCP server, and desktop app share the same library.
-- **Measured, not asserted** — the eval harness scores the finished artefact against a committed baseline.
+- **Focused scope** — a tracer with lightweight local editing, not a full design
+  suite or a hosted converter. The algorithms are the point.
+- **Classical first** — every stage is explainable and measurable; ML is a later
+  replacement for one stage, not the starting point.
+- **Deterministic and local** — no accounts, no uploads, no vendor lock-in, no
+  hash-order surprises.
+- **One implementation, many surfaces** — the CLI, API, MCP server, and desktop
+  app share the same library.
+- **Measured, not asserted** — the eval harness scores the finished artefact
+  against a committed baseline.
 
 ## Project Status and Trust
 
-- **Maturity:** working tracer with a complete pipeline, CLI, HTTP API, MCP server, SVG → PNG rendering, and a WebAssembly build for the web app. It is a software demonstration, not a safety-critical production service.
-- **Tested:** unit tests in each stage plus integration suites for the public API, HTTP routes, debug artifacts, rendering, and the measurement workflow. CI runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --locked`, and a release build; the landing package runs ESLint and a Next.js static build deployed to GitHub Pages.
-- **Tech stack:** Rust 1.88 (2021 edition), `image`, `resvg` (feature-gated), `clap`, `axum`, `tokio`, `tower-http`, `serde`; Next.js 16, React 19, and Tailwind CSS 4 for the landing page.
-- **Documentation:** [`docs/04-architecture.md`](docs/04-architecture.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) are current.
+- **Maturity:** working tracer with a complete pipeline, CLI, HTTP API, MCP
+  server, SVG → PNG rendering, and a WebAssembly build for the web app. It is a
+  software demonstration, not a safety-critical production service.
+- **Tested:** unit tests in each stage plus integration suites for the public
+  API, HTTP routes, debug artifacts, rendering, and the measurement workflow. CI
+  runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`,
+  `cargo test --locked`, and a release build; the landing package runs ESLint
+  and a Next.js static build deployed to GitHub Pages.
+- **Tech stack:** Rust 1.88 (2021 edition), `image`, `resvg` (feature-gated),
+  `clap`, `axum`, `tokio`, `tower-http`, `serde`; Next.js 16, React 19, and
+  Tailwind CSS 4 for the landing page.
+- **Documentation:** [`docs/04-architecture.md`](docs/04-architecture.md) and
+  [`docs/ROADMAP.md`](docs/ROADMAP.md) are current.
 - **License:** [MIT](LICENSE).
 
 ## Community and Contributions
@@ -325,35 +357,43 @@ its own README and `AGENTS.md` with build and contribution notes.
 Contributions, bug reports, and feature suggestions are welcome.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution workflow and conventions
-- [README for the module](crates/vectors-core/README.md) — library API and feature flags
-- [README for the CLI](crates/vectors-cli/README.md) — flags, server, MCP, and the measurement harness
-- [README for the landing page](packages/landing/README.md) — Next.js development
-- [README for the browser extension](packages/extensions/browsers/README.md) — MV3, offscreen wasm tracing
-- [README for the VS Code extension](packages/extensions/editors/vscode/README.md) — command-palette image → SVG
-- [README for the Zed extension](packages/extensions/editors/zed/README.md) — `/vectors` slash command
-- [README for the JetBrains plugin](packages/extensions/editors/jetbrains/README.md) — image → SVG action
+- [README for the module](crates/vectors-core/README.md) — library API and
+  feature flags
+- [README for the CLI](crates/vectors-cli/README.md) — flags, server, MCP, and
+  the measurement harness
+- [README for the landing page](packages/landing/README.md) — Next.js
+  development
+- [README for the browser extension](packages/extensions/browsers/README.md) —
+  MV3, offscreen wasm tracing
+- [README for the VS Code extension](packages/extensions/editors/vscode/README.md)
+  — command-palette image → SVG
+- [README for the Zed extension](packages/extensions/editors/zed/README.md) —
+  `/vectors` slash command
+- [README for the JetBrains plugin](packages/extensions/editors/jetbrains/README.md)
+  — image → SVG action
 - [Architecture](docs/04-architecture.md) · [Roadmap](docs/ROADMAP.md)
 
 Before opening a pull request, run the crate's or package's `make lint`,
 `make test`, and `make format` (or the equivalent `cargo` commands). In
-`crates/vectors-core` both the
-default and `--features raster` builds must stay green, and `cargo build
---target wasm32-unknown-unknown` must keep working. In `crates/vectors-cli` both the
-default and `--features eval` test suites must stay green.
+`crates/vectors-core` both the default and `--features raster` builds must stay
+green, and `cargo build --target wasm32-unknown-unknown` must keep working. In
+`crates/vectors-cli` both the default and `--features eval` test suites must
+stay green.
 
 ## MCP server
 
-`vectors mcp serve` speaks newline-delimited JSON-RPC on stdio and advertises
-a `vectors_trace` tool for agent clients. `vectors mcp serve --http
-127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
-`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
-streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
-connectors and remote Claude clients. When a token is configured, every
-request must carry `Authorization: Bearer <token>`.
+`vectors mcp serve` speaks newline-delimited JSON-RPC on stdio and advertises a
+`vectors_trace` tool for agent clients.
+`vectors mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>` (and
+`--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve the
+same MCP surface over streamable HTTP at `http://<addr>/mcp` — the transport
+used by ChatGPT connectors and remote Claude clients. When a token is
+configured, every request must carry `Authorization: Bearer <token>`.
 
 ## Call to Action
 
-**[Get Started](#get-started)** — build the CLI and convert your first image in under a minute.
+**[Get Started](#get-started)** — build the CLI and convert your first image in
+under a minute.
 
 ## License
 
