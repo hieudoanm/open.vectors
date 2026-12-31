@@ -73,11 +73,12 @@ jobs:
         with:
           install: 'rust'
 
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+
       - name: Audit dependencies
         # The Cargo workspace lives at the repo root (Cargo.toml + Cargo.lock).
-        uses: rustsec/audit-check@v2.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        run: cargo audit
 
   cli-build:
     name: CLI - Build (${{ matrix.os }})
