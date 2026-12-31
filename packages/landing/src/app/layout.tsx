@@ -64,6 +64,7 @@ export const metadata: Metadata = {
       'A deterministic raster-to-vector tracer in Rust with a local SVG editor. Try both right here — no upload, no account.',
     images: ['/og.png'],
   },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 const JSON_LD = {
