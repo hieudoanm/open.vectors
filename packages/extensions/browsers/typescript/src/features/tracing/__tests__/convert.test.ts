@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   trace: vi.fn(() => ({ svg: '<svg xmlns="http://www.w3.org/2000/svg"/>' })),
 }));
 
-vi.mock('@vectors/core', () => ({
+vi.mock('@open.vectors/core', () => ({
   default: vi.fn(() => Promise.resolve()),
   WasmRaster: { from_bytes: mocks.fromBytes },
   WasmTraceConfig: vi.fn(function WasmTraceConfig() {

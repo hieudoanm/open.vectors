@@ -22,7 +22,7 @@ Usage: install-local.sh [--cli|--firefox|--chrome|--vscode|--zed|--jetbrains] [D
   --cli        Build the vectors CLI from source and install it (default)
   --firefox    Build the MV2 extension and install vectors-v2.xpi for Firefox
   --chrome     Build the MV3 extension and unpack vectors-v3.zip for Chrome/Edge
-  --vscode     Build the VS Code extension and install vectors-vscode.vsix
+  --vscode     Build the VS Code extension and install @open.vectors/vectors-vscode.vsix
   --zed        Build the Zed extension and unpack extension-zed-vectors.tar.gz
   --jetbrains  Build the JetBrains plugin and copy vectors-jetbrains zip
 
@@ -160,7 +160,7 @@ install_vscode() {
   log "Building VS Code extension (wasm + vsix)"
   rm -rf "$VSCODE_DIR/dist" "$VSCODE_DIR/build"
   (cd "$VSCODE_DIR" && pnpm build:wasm && pnpm package)
-  local vsix="$VSCODE_DIR/build/vectors-vscode.vsix"
+  local vsix="$VSCODE_DIR/build/@open.vectors/vectors-vscode.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
 
   local dir="$DEST"
@@ -170,22 +170,22 @@ install_vscode() {
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed vectors-vscode"
+      log "Installed @open.vectors/vectors-vscode"
     else
       warn "code --install-extension failed; install $vsix manually"
-      cp "$vsix" "$dir/vectors-vscode.vsix"
-      log "Copied $dir/vectors-vscode.vsix"
+      cp "$vsix" "$dir/@open.vectors/vectors-vscode.vsix"
+      log "Copied $dir/@open.vectors/vectors-vscode.vsix"
     fi
   else
-    cp "$vsix" "$dir/vectors-vscode.vsix"
-    log "Copied $dir/vectors-vscode.vsix"
+    cp "$vsix" "$dir/@open.vectors/vectors-vscode.vsix"
+    log "Copied $dir/@open.vectors/vectors-vscode.vsix"
     cat <<EOF
 
 Next steps (VS Code):
   The 'code' CLI was not found. Install the extension manually:
   1. Open VS Code → Extensions view (Cmd+Shift+X)
   2. Click "…" → "Install from VSIX…"
-  3. Pick: $dir/vectors-vscode.vsix
+  3. Pick: $dir/@open.vectors/vectors-vscode.vsix
 EOF
   fi
 }

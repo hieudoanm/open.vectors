@@ -31,7 +31,7 @@ extension loaded from `dist/`.
 ## Package
 
 ```bash
-pnpm package   # → build/vectors-vscode.vsix
+pnpm package   # → build/@open.vectors/vectors-vscode.vsix
 ```
 
 ## Layout

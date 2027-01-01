@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@vectors/core', () => ({
+vi.mock('@open.vectors/core', () => ({
   default: async () => ({}),
   WasmRaster: { from_bytes: () => ({}) },
   WasmTraceConfig: class {},

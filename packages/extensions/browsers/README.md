@@ -16,8 +16,9 @@ TypeScript sources in `typescript/src/`, static files in `typescript/public/`;
   to SVG (vectors)** context menu, routes clicks to the offscreen document,
   downloads the result.
 - `typescript/src/background/offscreen.ts` — fetches the image bytes, runs
-  `WasmRaster` + `trace` from `@vectors/core` (rewritten to `./pkg/vectors.js`
-  in `dist/` since the extension has no bundler), returns the SVG string.
+  `WasmRaster` + `trace` from `@open.vectors/core` (rewritten to
+  `./pkg/vectors.js` in `dist/` since the extension has no bundler), returns the
+  SVG string.
 - `typescript/pkg/` — generated wasm-bindgen output (**not committed**; run
   `make sync`).
 

@@ -1,5 +1,5 @@
 {
-  "name": "vectors-vscode",
+  "name": "@open.vectors/@open.vectors/vectors-vscode",
   "displayName": "Vectors",
   "icon": "icons/icon.png",
   "description": "Convert PNG/JPEG images to SVG with the vectors tracer",
@@ -80,11 +80,11 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
-    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/vectors-vscode.vsix",
+    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/@open.vectors/vectors-vscode.vsix",
     "clean": "rimraf dist build"
   },
   "dependencies": {
-    "@vectors/core": "workspace:*"
+    "@open.vectors/core": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,7 +1,12 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { initSync, WasmRaster, WasmTraceConfig, trace } from '@vectors/core';
+import {
+  initSync,
+  WasmRaster,
+  WasmTraceConfig,
+  trace,
+} from '@open.vectors/core';
 
 const IMAGE_RE = /\.(png|jpe?g)$/i;
 const wasmPath = path.join(__dirname, 'vectors_bg.wasm');

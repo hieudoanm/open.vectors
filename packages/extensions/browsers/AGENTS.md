@@ -1,8 +1,8 @@
 # AGENTS.md — packages/extensions/browsers
 
-Scope: the `@vectors/browser` extension. Right-click a PNG/JPEG, trace it to SVG
-with the `vectors` wasm build, download the result. Ships as **two variants**:
-MV3 (`typescript/dist/v3`, Chrome/Edge/Firefox≥109) and MV2
+Scope: the `@open.vectors/browser` extension. Right-click a PNG/JPEG, trace it
+to SVG with the `vectors` wasm build, download the result. Ships as **two
+variants**: MV3 (`typescript/dist/v3`, Chrome/Edge/Firefox≥109) and MV2
 (`typescript/dist/v2`, Firefox/legacy Chrome).
 
 ## Structure
@@ -44,7 +44,7 @@ pnpm run format  # prettier
 ## Conventions
 
 - TypeScript only; `tsc` emits ES modules into `.build/` (`rootDir: src`).
-- `typescript/src/features/tracing/convert.ts` imports `@vectors/core`
+- `typescript/src/features/tracing/convert.ts` imports `@open.vectors/core`
   (workspace) for types; `make build` rewrites the specifier to
   `./pkg/vectors.js` in every emitted file because the extension has no bundler
   — keep that perl line in the Makefile if the import path changes.

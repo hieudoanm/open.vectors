@@ -1,5 +1,5 @@
 {
-  "name": "@vectors/browser",
+  "name": "@open.vectors/browser",
   "version": "0.0.1",
   "private": true,
   "description": "Browser extension: right-click an image, convert to SVG with the vectors wasm tracer",
@@ -18,7 +18,7 @@
     "package": "make package"
   },
   "dependencies": {
-    "@vectors/core": "workspace:*"
+    "@open.vectors/core": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,5 +1,5 @@
 {
-  "name": "@vectors/landing",
+  "name": "@open.vectors/landing",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",
-    "@vectors/core": "workspace:*",
+    "@open.vectors/core": "workspace:*",
     "daisyui": "5.8.3",
     "marked": "18.4.5",
     "motion": "15.0.3",

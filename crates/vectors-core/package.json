@@ -1,5 +1,5 @@
 {
-  "name": "@vectors/core",
+  "name": "@open.vectors/core",
   "version": "0.0.1",
   "description": "Vectors - Core",
   "types": "./pkg/vectors.d.ts",

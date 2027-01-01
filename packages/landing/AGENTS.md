@@ -22,7 +22,7 @@ pnpm run test     # vitest
 - `src/components/` — `Converter.tsx`, `Dropzone.tsx`, `FilePreview.tsx`,
   `ResultView.tsx` (client wasm pipeline), `editors/svg/` (browser SVG editor) +
   shared `molecules/`.
-- `src/lib/` — `core.ts` (`@vectors/core` wasm bindings), `docs.ts`,
+- `src/lib/` — `core.ts` (`@open.vectors/core` wasm bindings), `docs.ts`,
   `sections.ts` and `log.ts`.
 - `public/` — favicon, logo, og, robots, llms.txt, humans.txt, plus
 
@@ -32,7 +32,7 @@ pnpm run test     # vitest
 - `basePath` is `/open.vectors` in production; raw asset URLs must include it.
 - Themes `vectors-light`/`vectors-dark` (dark default) on `<html>` via
   `data-theme`; keep the init script and toggle storage key in sync.
-- Conversion runs fully client-side via `@vectors/core` wasm — keep the
+- Conversion runs fully client-side via `@open.vectors/core` wasm — keep the
   graceful-degradation path when wasm is unavailable.
 - Downloads page asset names must match `packages/extensions/browsers`
   (`vectors-v{2,3}.{zip,xpi,crx}`) and the CLI release artifacts.

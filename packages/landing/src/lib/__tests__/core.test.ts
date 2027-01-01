@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const traceResult = { svg: '<svg xmlns="http://www.w3.org/2000/svg" />' };
 let traceThrows = false;
 
-vi.mock('@vectors/core', () => ({
+vi.mock('@open.vectors/core', () => ({
   default: async () => ({}),
   WasmRaster: { from_bytes: () => ({}) },
   WasmTraceConfig: class {},

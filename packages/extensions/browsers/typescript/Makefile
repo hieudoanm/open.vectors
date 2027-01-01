@@ -30,7 +30,7 @@ build: sync typecheck
 	pnpm exec tsc -p tsconfig.json
 	# The extension has no bundler: point the bare specifier at the copied wasm pkg.
 	# convert.ts sits two levels deep, so the relative path needs ../../.
-	perl -pi -e "s|['\"]\@vectors/core['\"]|'../../pkg/vectors.js'|g" $(BUILD)/features/tracing/convert.js
+	perl -pi -e "s|['\"]\@open.vectors/core['\"]|'../../pkg/vectors.js'|g" $(BUILD)/features/tracing/convert.js
 	# --- MV3 ---
 	mkdir -p $(V3)/background $(V3)/content $(V3)/features/tracing $(V3)/shared $(V3)/pkg
 	cp $(BUILD)/background/index.js $(BUILD)/background/offscreen.js $(V3)/background/

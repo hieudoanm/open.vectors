@@ -1,4 +1,4 @@
-import init, { WasmRaster, WasmTraceConfig, trace } from '@vectors/core';
+import init, { WasmRaster, WasmTraceConfig, trace } from '@open.vectors/core';
 let wasmReady: Promise<unknown> | null = null;
 const ensureWasm = () => {
   if (!wasmReady) wasmReady = init();

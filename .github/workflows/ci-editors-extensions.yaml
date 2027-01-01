@@ -58,7 +58,8 @@ jobs:
 
       - name: Prefix artifact name
         run:
-          mv packages/extensions/editors/vscode/build/vectors-vscode.vsix
+          mv
+          packages/extensions/editors/vscode/build/@open.vectors/vectors-vscode.vsix
           packages/extensions/editors/vscode/build/extension-vscode-vectors.vsix
 
       - name: Upload extension artifact

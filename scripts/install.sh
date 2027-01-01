@@ -167,7 +167,7 @@ install_vscode() {
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed vectors-vscode"
+      log "Installed @open.vectors/vectors-vscode"
     else
       warn "code --install-extension failed; install $vsix manually"
     fi

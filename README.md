@@ -293,16 +293,16 @@ cargo run --release --features eval -- sweep tests/golden/images colors 2 4 8 16
 
 ## Crates and Packages
 
-| Path                                    | What it is                                                                                                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `crates/vectors-core`                   | Core Rust library: pipeline, SVG serializer, SVG → PNG renderer. Builds for `wasm32-unknown-unknown`.                                                         |
-| `crates/vectors-cli`                    | The `vectors` binary and its surfaces: clap parsing, flag mapping, file I/O, HTTP server, MCP server, debug artefacts, and the measurement harness.           |
-| `packages/landing`                      | Next.js landing page + in-browser converter (tracer via `@vectors/core` wasm), local SVG editor, docs, and downloads; static export deployed to GitHub Pages. |
-| `packages/extensions/browsers`          | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                                 |
-| `packages/extensions/editors/vscode`    | VS Code extension: **Vectors: Convert Image to SVG** command traces a PNG/JPEG to SVG with the same wasm build.                                               |
-| `packages/extensions/editors/zed`       | Zed extension (Rust → `wasm32-wasip2`): `/vectors <image>` slash command drives the `vectors` CLI.                                                            |
-| `packages/extensions/editors/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                             |
-| `docs/`                                 | Architecture, roadmap, packaging, and design notes.                                                                                                           |
+| Path                                    | What it is                                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `crates/vectors-core`                   | Core Rust library: pipeline, SVG serializer, SVG → PNG renderer. Builds for `wasm32-unknown-unknown`.                                                              |
+| `crates/vectors-cli`                    | The `vectors` binary and its surfaces: clap parsing, flag mapping, file I/O, HTTP server, MCP server, debug artefacts, and the measurement harness.                |
+| `packages/landing`                      | Next.js landing page + in-browser converter (tracer via `@open.vectors/core` wasm), local SVG editor, docs, and downloads; static export deployed to GitHub Pages. |
+| `packages/extensions/browsers`          | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                                      |
+| `packages/extensions/editors/vscode`    | VS Code extension: **Vectors: Convert Image to SVG** command traces a PNG/JPEG to SVG with the same wasm build.                                                    |
+| `packages/extensions/editors/zed`       | Zed extension (Rust → `wasm32-wasip2`): `/vectors <image>` slash command drives the `vectors` CLI.                                                                 |
+| `packages/extensions/editors/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                                  |
+| `docs/`                                 | Architecture, roadmap, packaging, and design notes.                                                                                                                |
 
 The Rust crates share a Cargo workspace rooted at the repository root; run
 `cargo` commands from the root to build or test the whole workspace. Each crate

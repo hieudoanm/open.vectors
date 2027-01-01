@@ -221,7 +221,7 @@ importers:
 
   packages/extensions/browsers/typescript:
     dependencies:
-      '@vectors/core':
+      '@open.vectors/core':
         specifier: workspace:*
         version: link:../../../../crates/vectors-core
     devDependencies:
@@ -267,7 +267,7 @@ importers:
 
   packages/extensions/editors/vscode:
     dependencies:
-      '@vectors/core':
+      '@open.vectors/core':
         specifier: workspace:*
         version: link:../../../../crates/vectors-core
     devDependencies:
@@ -310,7 +310,7 @@ importers:
       '@tailwindcss/typography':
         specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
-      '@vectors/core':
+      '@open.vectors/core':
         specifier: workspace:*
         version: link:../../crates/vectors-core
       daisyui:

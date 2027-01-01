@@ -1,7 +1,7 @@
 // Shared conversion path: fetch the image bytes (extension origin bypasses
 // page CORS via host permissions) and run the vectors wasm tracer.
 
-import init, { WasmRaster, WasmTraceConfig, trace } from '@vectors/core';
+import init, { WasmRaster, WasmTraceConfig, trace } from '@open.vectors/core';
 import { log } from '../../shared/logger.js';
 import type { ConvertResponse } from '../../shared/util.js';
 

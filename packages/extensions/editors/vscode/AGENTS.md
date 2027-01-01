@@ -1,8 +1,8 @@
 # AGENTS.md — packages/extensions/editors/vscode
 
 VS Code extension: **Vectors: Convert Image to SVG**. Traces PNG/JPEG to SVG
-with the same `@vectors/core` wasm build used by the CLI, landing converter, and
-browser extension.
+with the same `@open.vectors/core` wasm build used by the CLI, landing
+converter, and browser extension.
 
 ## Commands
 
@@ -20,7 +20,7 @@ pnpm package      # → build/vectors-0.0.1.vsix
   (active editor or open dialog), wasm trace, save next to source (save dialog
   if target exists)
 - `scripts/build.mjs` — esbuild CJS bundle; `vscode` stays external,
-  `@vectors/core` is bundled, `vectors_bg.wasm` is copied to `dist/`
+  `@open.vectors/core` is bundled, `vectors_bg.wasm` is copied to `dist/`
 - `dist/` — build output (gitignored); `main` points here
 
 ## Conventions
@@ -31,7 +31,7 @@ pnpm package      # → build/vectors-0.0.1.vsix
   `fetch(new URL('vectors_bg.wasm', import.meta.url))` and fail in the CJS
   bundle.
 - `package.json` `name` must be unscoped (`vectors`) — vsce rejects `@scope/*`.
-- `vsce package` needs `--no-dependencies` (workspace `@vectors/core` is
+- `vsce package` needs `--no-dependencies` (workspace `@open.vectors/core` is
   bundled, and npm can't resolve `workspace:*`), and the `--out` dir must exist
   first (`mkdir -p build`).
 - `@types/vscode` must not exceed `engines.vscode` or vsce fails.
